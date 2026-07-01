@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Properties - PropertyHub</title>
+    <meta
+      name="description"
+      content="Browse our collection of properties for sale and rent."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span>PropertyHub</span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html" class="active">Properties</a></li>
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost hide-mobile">Sign In</a>
+          <a href="register.html" class="btn btn-primary hide-mobile"
+            >Get Started</a
+          >
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span>PropertyHub</span>
+          </a>
+          <button onclick="closeMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-menu-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html" class="active">Properties</a></li>
+          <li><a href="agents.html">Agents</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <!-- Page Header -->
+      <div
+        style="
+          border-bottom: 1px solid var(--border);
+          background-color: var(--card);
+        "
+      >
+        <div class="container" style="padding: 2rem 1rem">
+          <h1 class="text-3xl font-bold text-foreground">Properties</h1>
+          <p class="text-muted" style="margin-top: 0.5rem">
+            Browse our collection of <span id="total-count">0</span> properties
+          </p>
+        </div>
+      </div>
+
+      <div class="container" style="padding: 2rem 1rem">
+        <div class="properties-layout">
+          <!-- Sidebar Filters (Desktop) -->
+          <aside class="sidebar-filters hide-mobile">
+            <div class="sidebar-filters-card">
+              <div class="sidebar-filters-header">
+                <h2 class="sidebar-filters-title">Filters</h2>
+                <button
+                  onclick="clearFilters()"
+                  class="btn btn-ghost btn-sm text-primary"
+                >
+                  Clear all
+                </button>
+              </div>
+
+              <!-- Location -->
+              <div class="sidebar-filter-group">
+                <label class="sidebar-filter-label">Location</label>
+                <input
+                  type="text"
+                  id="filter-location"
+                  class="form-input"
+                  placeholder="City, State, or ZIP"
+                  oninput="applyFilters()"
+                />
+              </div>
+
+              <!-- Property Type -->
+              <div class="sidebar-filter-group">
+                <label class="sidebar-filter-label">Property Type</label>
+                <select
+                  id="filter-type"
+                  class="form-select"
+                  onchange="applyFilters()"
+                >
+                  <option value="">All Types</option>
+                  <option value="house">House</option>
+                  <option value="apartment">Apartment</option>
+                  <option value="condo">Condo</option>
+                  <option value="townhouse">Townhouse</option>
+                  <option value="commercial">Commercial</option>
+                </select>
+              </div>
+
+              <!-- Listing Type -->
+              <div class="sidebar-filter-group">
+                <label class="sidebar-filter-label">Listing Type</label>
+                <div class="filter-buttons">
+                  <button
+                    class="filter-btn active"
+                    data-listing=""
+                    onclick="setListingFilter('')"
+                  >
+                    All
+                  </button>
+                  <button
+                    class="filter-btn"
+                    data-listing="sale"
+                    onclick="setListingFilter('sale')"
+                  >
+                    Buy
+                  </button>
+                  <button
+                    class="filter-btn"
+                    data-listing="rent"
+                    onclick="setListingFilter('rent')"
+                  >
+                    Rent
+                  </button>
+                </div>
+              </div>
+
+              <!-- Price Range -->
+              <div class="sidebar-filter-group">
+                <label class="sidebar-filter-label">Price Range</label>
+                <div class="price-range-inputs">
+                  <input
+                    type="number"
+                    id="filter-min-price"
+                    class="form-input"
+                    placeholder="Min"
+                    oninput="applyFilters()"
+                  />
+                  <span class="text-muted">-</span>
+                  <input
+                    type="number"
+                    id="filter-max-price"
+                    class="form-input"
+                    placeholder="Max"
+                    oninput="applyFilters()"
+                  />
+                </div>
+              </div>
+
+              <!-- Bedrooms -->
+              <div class="sidebar-filter-group">
+                <label class="sidebar-filter-label">Bedrooms</label>
+                <div class="bedroom-buttons">
+                  <button
+                    class="bedroom-btn active"
+                    data-beds=""
+                    onclick="setBedroomFilter('')"
+                  >
+                    Any
+                  </button>
+                  <button
+                    class="bedroom-btn"
+                    data-beds="1"
+                    onclick="setBedroomFilter('1')"
+                  >
+                    1
+                  </button>
+                  <button
+                    class="bedroom-btn"
+                    data-beds="2"
+                    onclick="setBedroomFilter('2')"
+                  >
+                    2
+                  </button>
+                  <button
+                    class="bedroom-btn"
+                    data-beds="3"
+                    onclick="setBedroomFilter('3')"
+                  >
+                    3
+                  </button>
+                  <button
+                    class="bedroom-btn"
+                    data-beds="4"
+                    onclick="setBedroomFilter('4')"
+                  >
+                    4+
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Content -->
+          <div class="properties-main">
+            <!-- Toolbar -->
+            <div class="properties-toolbar">
+              <div class="flex items-center gap-4">
+                <button
+                  class="btn btn-outline hide-desktop"
+                  onclick="toggleMobileFilters()"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                  </svg>
+                  Filters
+                  <span
+                    id="filter-count"
+                    class="badge badge-primary"
+                    style="display: none"
+                    >0</span
+                  >
+                </button>
+                <p class="properties-count">
+                  <span id="results-count">0</span> properties found
+                </p>
+              </div>
+
+              <div class="properties-sort">
+                <select
+                  id="sort-by"
+                  class="form-select"
+                  onchange="applyFilters()"
+                  style="width: auto"
+                >
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                </select>
+
+                <div class="view-toggle hide-mobile">
+                  <button
+                    class="view-toggle-btn active"
+                    data-view="grid"
+                    onclick="setViewMode('grid')"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="14" width="7" height="7"></rect>
+                      <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                  </button>
+                  <button
+                    class="view-toggle-btn"
+                    data-view="list"
+                    onclick="setViewMode('list')"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <line x1="8" y1="6" x2="21" y2="6"></line>
+                      <line x1="8" y1="12" x2="21" y2="12"></line>
+                      <line x1="8" y1="18" x2="21" y2="18"></line>
+                      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="properties-grid" class="properties-grid">
+              <!-- Properties will be loaded dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div
+              id="empty-state"
+              class="properties-empty"
+              style="display: none"
+            >
+              <div class="properties-empty-icon">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                </svg>
+              </div>
+              <h3 class="properties-empty-title">No properties found</h3>
+              <p class="properties-empty-description">
+                Try adjusting your filters to find more properties
+              </p>
+              <button
+                onclick="clearFilters()"
+                class="btn btn-primary"
+                style="margin-top: 1rem"
+              >
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Filters Modal -->
+    <div id="mobile-filters-modal" class="modal-overlay" style="display: none">
+      <div class="modal" style="max-height: 90vh; margin: auto">
+        <div class="modal-header">
+          <h2 class="modal-title">Filters</h2>
+          <button class="modal-close" onclick="toggleMobileFilters()">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- Mobile filters will mirror desktop filters -->
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input
+              type="text"
+              id="mobile-filter-location"
+              class="form-input"
+              placeholder="City, State, or ZIP"
+            />
+          </div>
+          <div class="form-group" style="margin-top: 1rem">
+            <label class="form-label">Property Type</label>
+            <select id="mobile-filter-type" class="form-select">
+              <option value="">All Types</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="condo">Condo</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="commercial">Commercial</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-top: 1rem">
+            <label class="form-label">Listing Type</label>
+            <div class="filter-buttons">
+              <button
+                class="filter-btn active"
+                data-mobile-listing=""
+                onclick="setMobileListingFilter('')"
+              >
+                All
+              </button>
+              <button
+                class="filter-btn"
+                data-mobile-listing="sale"
+                onclick="setMobileListingFilter('sale')"
+              >
+                Buy
+              </button>
+              <button
+                class="filter-btn"
+                data-mobile-listing="rent"
+                onclick="setMobileListingFilter('rent')"
+              >
+                Rent
+              </button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 1rem">
+            <label class="form-label">Price Range</label>
+            <div class="price-range-inputs">
+              <input
+                type="number"
+                id="mobile-filter-min-price"
+                class="form-input"
+                placeholder="Min"
+              />
+              <span class="text-muted">-</span>
+              <input
+                type="number"
+                id="mobile-filter-max-price"
+                class="form-input"
+                placeholder="Max"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-outline"
+            onclick="
+              clearFilters();
+              toggleMobileFilters();
+            "
+          >
+            Clear
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              applyMobileFilters();
+              toggleMobileFilters();
+            "
+          >
+            Apply Filters
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  ></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <span>PropertyHub</span>
+            </a>
+            <p class="footer-description">
+              Your trusted partner in finding the perfect property.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html">Properties</a></li>
+              <li><a href="agents.html">Our Agents</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Property Types</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html?type=house">Houses</a></li>
+              <li><a href="properties.html?type=apartment">Apartments</a></li>
+              <li><a href="properties.html?type=condo">Condos</a></li>
+              <li><a href="properties.html?type=commercial">Commercial</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact Info</h4>
+            <ul class="footer-links">
+              <li>14 Rivonia Road, Sandton</li>
+              <li>Johannesburg, Gauteng 2196</li>
+              <li>+27 11 234 5678</li>
+              <li>info@propertyhub.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 PropertyHub. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+      let currentFilters = {
+        location: "",
+        propertyType: "",
+        listingType: "",
+        minPrice: "",
+        maxPrice: "",
+        bedrooms: "",
+      };
+      let currentSort = "newest";
+      let viewMode = "grid";
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("location")) {
+          currentFilters.location = params.get("location");
+          document.getElementById("filter-location").value =
+            params.get("location");
+        }
+        if (params.get("type")) {
+          currentFilters.propertyType = params.get("type");
+          document.getElementById("filter-type").value = params.get("type");
+        }
+        if (params.get("listing")) {
+          currentFilters.listingType = params.get("listing");
+          setListingFilter(params.get("listing"));
+        }
+
+        applyFilters();
+      });
+
+      async function applyFilters() {
+        currentFilters.location =
+          document.getElementById("filter-location").value;
+        currentFilters.propertyType =
+          document.getElementById("filter-type").value;
+        currentFilters.minPrice =
+          document.getElementById("filter-min-price").value;
+        currentFilters.maxPrice =
+          document.getElementById("filter-max-price").value;
+        currentSort = document.getElementById("sort-by").value;
+
+        const dbFilters = {
+          city: currentFilters.location || undefined,
+          type: currentFilters.propertyType || undefined,
+          listing_type: currentFilters.listingType || undefined,
+          min_price: currentFilters.minPrice || undefined,
+          max_price: currentFilters.maxPrice || undefined,
+          bedrooms: currentFilters.bedrooms || undefined,
+          sort: currentSort,
+        };
+
+        try {
+          const raw = await fetchProperties(dbFilters);
+          const filtered = raw;
+          renderProperties(filtered);
+        } catch {
+          let filtered = filterProperties(currentFilters);
+          filtered = sortProperties(filtered, currentSort);
+          renderProperties(filtered);
+        }
+        updateFilterCount();
+      }
+
+      function renderProperties(propertyList) {
+        const grid = document.getElementById("properties-grid");
+        const empty = document.getElementById("empty-state");
+        const countEl = document.getElementById("results-count");
+
+        countEl.textContent = propertyList.length;
+
+        if (propertyList.length === 0) {
+          grid.style.display = "none";
+          empty.style.display = "block";
+        } else {
+          grid.style.display = "grid";
+          empty.style.display = "none";
+          grid.innerHTML = propertyList
+            .map((p) => createPropertyCard(p))
+            .join("");
+        }
+      }
+
+      function setListingFilter(value) {
+        currentFilters.listingType = value;
+        document.querySelectorAll("[data-listing]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.listing === value);
+        });
+        applyFilters();
+      }
+
+      function setBedroomFilter(value) {
+        currentFilters.bedrooms = value;
+        document.querySelectorAll("[data-beds]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.beds === value);
+        });
+        applyFilters();
+      }
+
+      function setViewMode(mode) {
+        viewMode = mode;
+        document.querySelectorAll("[data-view]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === mode);
+        });
+        const grid = document.getElementById("properties-grid");
+        if (mode === "list") {
+          grid.style.gridTemplateColumns = "1fr";
+        } else {
+          grid.style.gridTemplateColumns = "";
+        }
+      }
+
+      function clearFilters() {
+        currentFilters = {
+          location: "",
+          propertyType: "",
+          listingType: "",
+          minPrice: "",
+          maxPrice: "",
+          bedrooms: "",
+        };
+        document.getElementById("filter-location").value = "";
+        document.getElementById("filter-type").value = "";
+        document.getElementById("filter-min-price").value = "";
+        document.getElementById("filter-max-price").value = "";
+        setListingFilter("");
+        setBedroomFilter("");
+        applyFilters();
+      }
+
+      function updateFilterCount() {
+        const count = Object.values(currentFilters).filter(
+          (v) => v !== "",
+        ).length;
+        const countEl = document.getElementById("filter-count");
+        if (count > 0) {
+          countEl.textContent = count;
+          countEl.style.display = "inline-flex";
+        } else {
+          countEl.style.display = "none";
+        }
+      }
+
+      function toggleMobileFilters() {
+        const modal = document.getElementById("mobile-filters-modal");
+        modal.style.display = modal.style.display === "none" ? "flex" : "none";
+      }
+
+      function setMobileListingFilter(value) {
+        document.querySelectorAll("[data-mobile-listing]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mobileListing === value);
+        });
+      }
+
+      function applyMobileFilters() {
+        document.getElementById("filter-location").value =
+          document.getElementById("mobile-filter-location").value;
+        document.getElementById("filter-type").value =
+          document.getElementById("mobile-filter-type").value;
+        document.getElementById("filter-min-price").value =
+          document.getElementById("mobile-filter-min-price").value;
+        document.getElementById("filter-max-price").value =
+          document.getElementById("mobile-filter-max-price").value;
+        applyFilters();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PropertyHub - Find Your Dream Home</title>
+    <meta
+      name="description"
+      content="Discover your perfect property with PropertyHub. Browse houses, apartments, condos, and more."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span>PropertyHub</span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost hide-mobile">Sign In</a>
+          <a href="register.html" class="btn btn-primary hide-mobile"
+            >Get Started</a
+          >
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span>PropertyHub</span>
+          </a>
+          <button onclick="closeMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-menu-nav">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="agents.html">Agents</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-inner">
+            <div class="hero-content">
+              <span class="hero-badge">Your Trusted Real Estate Partner</span>
+              <h1 class="hero-title">
+                Find Your Perfect <span>Dream Home</span>
+              </h1>
+              <p class="hero-description">
+                Discover thousands of properties tailored to your lifestyle.
+                From cozy apartments to luxurious estates, we help you find the
+                perfect place to call home.
+              </p>
+              <div class="hero-stats">
+                <div>
+                  <p class="hero-stat-value">500+</p>
+                  <p class="hero-stat-label">Active Listings</p>
+                </div>
+                <div>
+                  <p class="hero-stat-value">1,200+</p>
+                  <p class="hero-stat-label">Happy Clients</p>
+                </div>
+                <div>
+                  <p class="hero-stat-value">50+</p>
+                  <p class="hero-stat-label">Expert Agents</p>
+                </div>
+              </div>
+            </div>
+            <div class="hero-image-wrap">
+              <img
+                src="images/website_images/homepage_picture.jpg"
+                alt="Find your dream home"
+                class="hero-image"
+              />
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <form class="search-bar-form" onsubmit="handleSearch(event)">
+              <div class="search-bar-field form-group">
+                <label class="form-label">Location</label>
+                <input
+                  type="text"
+                  id="search-location"
+                  class="form-input"
+                  placeholder="City, State, or ZIP"
+                />
+              </div>
+              <div class="search-bar-field form-group">
+                <label class="form-label">Property Type</label>
+                <select id="search-type" class="form-select">
+                  <option value="">All Types</option>
+                  <option value="house">House</option>
+                  <option value="apartment">Apartment</option>
+                  <option value="condo">Condo</option>
+                  <option value="townhouse">Townhouse</option>
+                  <option value="commercial">Commercial</option>
+                </select>
+              </div>
+              <div class="search-bar-field form-group">
+                <label class="form-label">Listing Type</label>
+                <select id="search-listing" class="form-select">
+                  <option value="">Buy or Rent</option>
+                  <option value="sale">For Sale</option>
+                  <option value="rent">For Rent</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary search-bar-btn">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Search
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Properties -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header flex items-center justify-between">
+            <div>
+              <h2 class="section-title">Featured Properties</h2>
+              <p class="section-subtitle">
+                Handpicked properties that might be perfect for you
+              </p>
+            </div>
+            <a href="properties.html" class="btn btn-ghost hide-mobile">
+              View All Properties
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          <div
+            id="featured-properties"
+            class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            <!-- Properties will be loaded dynamically -->
+          </div>
+          <div class="text-center hide-desktop" style="margin-top: 2rem">
+            <a href="properties.html" class="btn btn-ghost"
+              >View All Properties</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title">Why Choose PropertyHub</h2>
+            <p class="section-subtitle">
+              We provide a seamless experience for buying, selling, or renting
+              properties
+            </p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  ></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title">Wide Selection</h3>
+              <p class="feature-description">
+                Browse thousands of verified listings across all property types
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Expert Agents</h3>
+              <p class="feature-description">
+                Work with experienced professionals who know the market
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Secure Deals</h3>
+              <p class="feature-description">
+                All transactions are protected with our secure process
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title">24/7 Support</h3>
+              <p class="feature-description">
+                Our team is always available to assist you anytime
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet Our Agents -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header flex items-center justify-between">
+            <div>
+              <h2 class="section-title">Meet Our Agents</h2>
+              <p class="section-subtitle">
+                Work with our experienced real estate professionals
+              </p>
+            </div>
+            <a href="agents.html" class="btn btn-ghost hide-mobile">
+              View All Agents
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          <div
+            id="agents-list"
+            class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            <!-- Agents will be loaded dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta">
+        <div class="container">
+          <div class="cta-content">
+            <h2 class="cta-title">Ready to Find Your Dream Home?</h2>
+            <p class="cta-description">
+              Join thousands of satisfied customers who found their perfect
+              property with PropertyHub. Start your search today!
+            </p>
+            <div class="cta-buttons">
+              <a href="properties.html" class="btn btn-secondary btn-lg">
+                Browse Properties
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="contact.html" class="btn btn-outline btn-lg"
+                >Contact Us</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  ></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <span>PropertyHub</span>
+            </a>
+            <p class="footer-description">
+              Your trusted partner in finding the perfect property. We make real
+              estate simple, transparent, and accessible for everyone.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html">Properties</a></li>
+              <li><a href="agents.html">Our Agents</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Property Types</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html?type=house">Houses</a></li>
+              <li><a href="properties.html?type=apartment">Apartments</a></li>
+              <li><a href="properties.html?type=condo">Condos</a></li>
+              <li><a href="properties.html?type=commercial">Commercial</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact Info</h4>
+            <ul class="footer-links">
+              <li>14 Rivonia Road, Sandton</li>
+              <li>Johannesburg, Gauteng 2196</li>
+              <li>+27 11 234 5678</li>
+              <li>info@propertyhub.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 PropertyHub. All rights reserved.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async function () {
+        const featuredContainer = document.getElementById(
+          "featured-properties",
+        );
+        const agentsContainer = document.getElementById("agents-list");
+
+        try {
+          const raw = await fetchFeaturedProperties();
+          const featured = raw.slice(0, 3).map(adaptProperty);
+          featuredContainer.innerHTML = featured
+            .map(createPropertyCard)
+            .join("");
+        } catch {
+          featuredContainer.innerHTML = getFeaturedProperties()
+            .slice(0, 3)
+            .map(createPropertyCard)
+            .join("");
+        }
+
+        try {
+          const raw = await fetchAgents();
+          const agentList = raw.map(adaptAgent);
+          agentsContainer.innerHTML = agentList.map(createAgentCard).join("");
+        } catch {
+          agentsContainer.innerHTML = agents.map(createAgentCard).join("");
+        }
+      });
+
+      function handleSearch(event) {
+        event.preventDefault();
+        const location = document.getElementById("search-location").value;
+        const type = document.getElementById("search-type").value;
+        const listing = document.getElementById("search-listing").value;
+
+        let url = "properties.html?";
+        if (location) url += `location=${encodeURIComponent(location)}&`;
+        if (type) url += `type=${encodeURIComponent(type)}&`;
+        if (listing) url += `listing=${encodeURIComponent(listing)}&`;
+
+        window.location.href = url;
+      }
+    </script>
+  </body>
+</html>

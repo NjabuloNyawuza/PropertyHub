@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - PropertyHub</title>
+    <meta
+      name="description"
+      content="Learn about PropertyHub and our mission to help you find your perfect home."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span>PropertyHub</span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost hide-mobile">Sign In</a>
+          <a href="register.html" class="btn btn-primary hide-mobile"
+            >Get Started</a
+          >
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span>PropertyHub</span>
+          </a>
+          <button onclick="closeMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-menu-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="agents.html">Agents</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="page-header">
+        <div class="container">
+          <div class="page-header-content">
+            <h1 class="page-title">About PropertyHub</h1>
+            <p class="page-description">
+              For over 15 years, we have been helping families find their
+              perfect homes and investors build their portfolios. Our commitment
+              to excellence and personalized service sets us apart in the real
+              estate industry.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section
+        style="
+          padding: 3rem 0;
+          background-color: var(--card);
+          border-bottom: 1px solid var(--border);
+        "
+      >
+        <div class="container">
+          <div class="about-stats">
+            <div class="about-stat">
+              <div class="about-stat-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  ></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <p class="about-stat-value">10,000+</p>
+              <p class="about-stat-label">Properties Sold</p>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <p class="about-stat-value">50,000+</p>
+              <p class="about-stat-label">Happy Clients</p>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="8" r="7"></circle>
+                  <polyline
+                    points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"
+                  ></polyline>
+                </svg>
+              </div>
+              <p class="about-stat-value">15+</p>
+              <p class="about-stat-label">Years Experience</p>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </div>
+              <p class="about-stat-value">98%</p>
+              <p class="about-stat-label">Client Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Story -->
+      <section class="section">
+        <div class="container">
+          <div class="about-story-layout">
+            <div class="about-story-content">
+              <h2>Our Story</h2>
+              <p>
+                PropertyHub was founded in 2009 with a simple mission: to make
+                the real estate experience better for everyone. What started as
+                a small local agency has grown into a trusted name in the
+                industry.
+              </p>
+              <p>
+                Our founder, Thabo Mokoena, saw an opportunity to bring
+                transparency and technology to an industry that was often
+                confusing and opaque. He assembled a team of passionate
+                professionals who shared his vision.
+              </p>
+              <p>
+                Today, we have helped over 50,000 families find their dream
+                homes and have facilitated billions of dollars in real estate
+                transactions. But our greatest achievement is the relationships
+                we have built with our clients and community.
+              </p>
+              <a
+                href="properties.html"
+                class="btn btn-primary"
+                style="margin-top: 1rem"
+                >Explore Properties</a
+              >
+            </div>
+            <div class="about-story-image">
+              <img
+                src="images/website_images/our_story_picture.jpg"
+                alt="PropertyHub Office"
+                style="border-radius: 1rem"
+              />
+              <div class="about-story-badge">
+                <p class="about-story-badge-value">15+</p>
+                <p class="about-story-badge-label">Years of Excellence</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Values -->
+      <section
+        class="section"
+        style="background-color: rgba(240, 237, 232, 0.5)"
+      >
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">
+              These principles guide everything we do at PropertyHub
+            </p>
+          </div>
+          <div class="values-grid">
+            <div class="value-card">
+              <div class="value-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+              <h3 class="value-title">Client-Focused</h3>
+              <p class="value-description">
+                We put our clients first in everything we do, ensuring
+                personalized service and attention to detail.
+              </p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="value-title">Passion</h3>
+              <p class="value-description">
+                Real estate is our passion. We love helping people find their
+                dream homes and make smart investments.
+              </p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3 class="value-title">Integrity</h3>
+              <p class="value-description">
+                We operate with complete transparency and honesty, building
+                trust through ethical business practices.
+              </p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="12" y1="2" x2="12" y2="6"></line>
+                  <line x1="12" y1="18" x2="12" y2="22"></line>
+                  <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                  <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                  <line x1="2" y1="12" x2="6" y2="12"></line>
+                  <line x1="18" y1="12" x2="22" y2="12"></line>
+                  <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                  <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+                </svg>
+              </div>
+              <h3 class="value-title">Innovation</h3>
+              <p class="value-description">
+                We leverage the latest technology and market insights to provide
+                cutting-edge real estate solutions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership Team -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title">Meet Our Leadership</h2>
+            <p class="section-subtitle">
+              The experienced professionals driving PropertyHub forward
+            </p>
+          </div>
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-card-image">
+                <img
+                  src="images/agents/ruan-van-der-merwe.jpg"
+                  alt="Thabo Mokoena"
+                />
+              </div>
+              <div class="team-card-content">
+                <h3 class="team-card-name">Thabo Mokoena</h3>
+                <p class="team-card-role">Founder & CEO</p>
+                <p class="team-card-bio">
+                  With over 20 years in South African real estate, Thabo founded
+                  PropertyHub to revolutionize how people buy and sell homes.
+                </p>
+              </div>
+            </div>
+            <div class="team-card">
+              <div class="team-card-image">
+                <img src="images/agents/zanele-nkosi.jpg" alt="Zanele Nkosi" />
+              </div>
+              <div class="team-card-content">
+                <h3 class="team-card-name">Zanele Nkosi</h3>
+                <p class="team-card-role">Chief Operations Officer</p>
+                <p class="team-card-bio">
+                  Sarah brings 15 years of operational excellence to ensure
+                  PropertyHub delivers exceptional service.
+                </p>
+              </div>
+            </div>
+            <div class="team-card">
+              <div class="team-card-image">
+                <img
+                  src="images/agents/thabo-mokoena.jpg"
+                  alt="Ruan van der Merwe"
+                />
+              </div>
+              <div class="team-card-content">
+                <h3 class="team-card-name">Ruan van der Merwe</h3>
+                <p class="team-card-role">Head of Sales</p>
+                <p class="team-card-bio">
+                  Michael leads our sales team with a proven track record of
+                  closing high-value deals.
+                </p>
+              </div>
+            </div>
+            <div class="team-card">
+              <div class="team-card-image">
+                <img
+                  src="images/agents/lerato-sithole.jpg"
+                  alt="Lerato Sithole"
+                />
+              </div>
+              <div class="team-card-content">
+                <h3 class="team-card-name">Lerato Sithole</h3>
+                <p class="team-card-role">Marketing Director</p>
+                <p class="team-card-bio">
+                  Emily crafts our brand story and ensures PropertyHub reaches
+                  the right audience.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta">
+        <div class="container">
+          <div class="cta-content">
+            <h2 class="cta-title">Ready to Find Your Dream Home?</h2>
+            <p class="cta-description">
+              Let our experienced team guide you through the process. Whether
+              you are buying, selling, or renting, we are here to help.
+            </p>
+            <div class="cta-buttons">
+              <a href="properties.html" class="btn btn-secondary btn-lg"
+                >Browse Properties</a
+              >
+              <a href="contact.html" class="btn btn-outline btn-lg"
+                >Contact Us</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  ></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <span>PropertyHub</span>
+            </a>
+            <p class="footer-description">
+              Your trusted partner in finding the perfect property.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html">Properties</a></li>
+              <li><a href="agents.html">Our Agents</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Property Types</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html?type=house">Houses</a></li>
+              <li><a href="properties.html?type=apartment">Apartments</a></li>
+              <li><a href="properties.html?type=condo">Condos</a></li>
+              <li><a href="properties.html?type=commercial">Commercial</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact Info</h4>
+            <ul class="footer-links">
+              <li>14 Rivonia Road, Sandton</li>
+              <li>Johannesburg, Gauteng 2196</li>
+              <li>+27 11 234 5678</li>
+              <li>info@propertyhub.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 PropertyHub. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+  </body>
+</html>

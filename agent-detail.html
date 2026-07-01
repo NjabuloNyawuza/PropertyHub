@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Profile - PropertyHub</title>
+    <meta
+      name="description"
+      content="View agent profile and listings on PropertyHub."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .agent-profile-hero {
+        background: linear-gradient(
+          135deg,
+          var(--secondary, #f1f5f9) 0%,
+          var(--muted, #e2e8f0) 100%
+        );
+        padding: 3rem 0 2rem;
+      }
+
+      .agent-profile-card {
+        background: var(--card, #fff);
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: 1rem;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 0;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      @media (max-width: 768px) {
+        .agent-profile-card {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .agent-profile-photo-wrap {
+        position: relative;
+        background: var(--muted, #f1f5f9);
+      }
+
+      .agent-profile-photo-wrap img {
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .agent-profile-rating-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: var(--primary, #2563eb);
+        color: var(--primary-foreground, #fff);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.35rem 0.75rem;
+        border-radius: 9999px;
+      }
+
+      .agent-profile-rating-badge svg {
+        fill: currentColor;
+      }
+
+      .agent-profile-info {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .agent-profile-name {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--foreground, #0f172a);
+        margin: 0;
+      }
+
+      .agent-profile-title {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--primary, #2563eb);
+        margin: 0;
+      }
+
+      .agent-profile-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      .agent-profile-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+        color: var(--muted-foreground, #64748b);
+      }
+
+      .agent-profile-stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+
+      .agent-stat-box {
+        background: var(--muted, #f1f5f9);
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        text-align: center;
+      }
+
+      .agent-stat-box-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--foreground, #0f172a);
+        display: block;
+      }
+
+      .agent-stat-box-label {
+        font-size: 0.75rem;
+        color: var(--muted-foreground, #64748b);
+      }
+
+      .agent-profile-specialties {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .agent-profile-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: auto;
+      }
+
+      .agent-profile-actions .btn {
+        flex: 1;
+        min-width: 120px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+      }
+
+      .license-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8rem;
+        color: var(--muted-foreground, #64748b);
+        background: var(--muted, #f1f5f9);
+        border-radius: 9999px;
+        padding: 0.25rem 0.75rem;
+        width: fit-content;
+      }
+
+      .agent-bio-section {
+        padding: 2.5rem 0;
+      }
+
+      .section-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      @media (max-width: 900px) {
+        .section-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .content-card {
+        background: var(--card, #fff);
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+      }
+
+      .content-card h2 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--foreground, #0f172a);
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border, #e2e8f0);
+      }
+
+      .agent-bio-text {
+        font-size: 0.95rem;
+        color: var(--muted-foreground, #64748b);
+        line-height: 1.7;
+      }
+
+      .contact-sidebar-card {
+        background: var(--card, #fff);
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        position: sticky;
+        top: 1rem;
+      }
+
+      .contact-sidebar-card-header {
+        background: var(--primary, #2563eb);
+        color: var(--primary-foreground, #fff);
+        padding: 1rem 1.5rem;
+      }
+
+      .contact-sidebar-card-header h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .contact-sidebar-card-body {
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--foreground, #0f172a);
+      }
+
+      .contact-item-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--muted, #f1f5f9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--primary, #2563eb);
+      }
+
+      .contact-item a {
+        color: var(--foreground, #0f172a);
+        text-decoration: none;
+      }
+
+      .contact-item a:hover {
+        color: var(--primary, #2563eb);
+      }
+
+      .contact-divider {
+        border: none;
+        border-top: 1px solid var(--border, #e2e8f0);
+        margin: 0.25rem 0;
+      }
+
+      .inquiry-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--foreground, #0f172a);
+        margin-bottom: 0.3rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: var(--radius, 0.375rem);
+        font-size: 0.875rem;
+        font-family: inherit;
+        color: var(--foreground, #0f172a);
+        background: var(--background, #fff);
+        box-sizing: border-box;
+        transition: border-color 0.15s;
+        outline: none;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--primary, #2563eb);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 90px;
+      }
+
+      .agent-listings-section {
+        padding-bottom: 3rem;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-header h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--foreground, #0f172a);
+      }
+
+      .agent-not-found {
+        text-align: center;
+        padding: 5rem 1rem;
+      }
+
+      .agent-not-found h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+      }
+
+      .agent-not-found p {
+        color: var(--muted-foreground, #64748b);
+        margin-bottom: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span>PropertyHub</span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="agents.html" class="active">Agents</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost hide-mobile">Sign In</a>
+          <a href="register.html" class="btn btn-primary hide-mobile"
+            >Get Started</a
+          >
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span>PropertyHub</span>
+          </a>
+          <button onclick="closeMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-menu-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="agents.html" class="active">Agents</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main id="agentMain"></main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  ></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <span>PropertyHub</span>
+            </a>
+            <p class="footer-description">
+              Your trusted partner in finding the perfect property.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html">Properties</a></li>
+              <li><a href="agents.html">Our Agents</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Property Types</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html?type=house">Houses</a></li>
+              <li><a href="properties.html?type=apartment">Apartments</a></li>
+              <li><a href="properties.html?type=condo">Condos</a></li>
+              <li><a href="properties.html?type=commercial">Commercial</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact Info</h4>
+            <ul class="footer-links">
+              <li>14 Rivonia Road, Sandton</li>
+              <li>Johannesburg, Gauteng 2196</li>
+              <li>+27 11 234 5678</li>
+              <li>info@propertyhub.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 PropertyHub. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div
+      id="toast"
+      style="
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background: var(--foreground, #0f172a);
+        color: #fff;
+        padding: 0.75rem 1.25rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: none;
+        z-index: 9999;
+        transition: opacity 0.3s;
+      "
+    ></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+      function getAgentId() {
+        return (
+          parseInt(new URLSearchParams(window.location.search).get("id")) || 1
+        );
+      }
+
+      function showToast(msg, duration = 3000) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        t.style.opacity = "1";
+        setTimeout(() => {
+          t.style.opacity = "0";
+          setTimeout(() => {
+            t.style.display = "none";
+          }, 300);
+        }, duration);
+      }
+
+      function starHTML(rating) {
+        const full = Math.floor(rating);
+        const half = rating % 1 >= 0.5;
+        let out = "";
+        for (let i = 0; i < 5; i++) {
+          const filled = i < full || (i === full && half);
+          out += `<svg width="16" height="16" viewBox="0 0 24 24"
+            fill="${filled ? "currentColor" : "none"}"
+            stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>`;
+        }
+        return out;
+      }
+
+      async function renderPage(agent) {
+        document.title = agent.name + " - PropertyHub";
+
+        let agentProperties = [];
+
+        if (Array.isArray(agent.properties) && agent.properties.length > 0) {
+          agentProperties = agent.properties.map((p) => ({
+            id: p.id || p.property_id,
+            title: p.title,
+            price: p.price,
+            listingType: p.listingType || p.listing_type,
+            city: p.city,
+            state: p.state,
+            bedrooms: p.bedrooms,
+            bathrooms: p.bathrooms,
+            area: p.area || p.area_sqft,
+            images: Array.isArray(p.images)
+              ? p.images
+              : [p.images || "images/properties/placeholder.jpg"],
+          }));
+        } else {
+          try {
+            const allProperties = await fetchProperties();
+            agentProperties = allProperties.filter(
+              (p) =>
+                p.agentId === agent.id || (p.agent && p.agent.id === agent.id),
+            );
+          } catch (_) {
+            agentProperties = properties.filter(
+              (p) =>
+                p.agent &&
+                (p.agent.id === agent.id || p.agent.name === agent.name),
+            );
+          }
+        }
+
+        const specialtiesHTML = agent.specialties
+          .map((s) => `<span class="badge badge-secondary">${s}</span>`)
+          .join("");
+
+        const listingsHTML = agentProperties.length
+          ? `<div class="agents-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px,1fr))">
+              ${agentProperties.map((p) => createPropertyCard(p)).join("")}
+            </div>`
+          : `<p style="color:var(--muted-foreground,#64748b);font-size:0.9rem">This agent has no active listings right now.</p>`;
+
+        document.getElementById("agentMain").innerHTML = `
+
+          <!-- Hero / Profile Card -->
+          <section class="agent-profile-hero">
+            <div class="container">
+              <!-- Back link -->
+              <a href="agents.html" class="back-link text-sm text-muted" style="display:inline-flex;align-items:center;gap:0.4rem;margin-bottom:1.25rem;color:var(--muted-foreground,#64748b);text-decoration:none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Agents
+              </a>
+
+              <div class="agent-profile-card">
+                <!-- Photo -->
+                <div class="agent-profile-photo-wrap">
+                  <img
+                    src="${agent.image || agent.photoUrl || "images/agents/placeholder.jpg"}"
+                    alt="${agent.name}"
+                    onerror="this.src='images/agents/placeholder.jpg'"
+                  />
+                  <span class="agent-profile-rating-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    ${agent.rating}
+                  </span>
+                </div>
+
+                <!-- Info -->
+                <div class="agent-profile-info">
+                  <div>
+                    <h1 class="agent-profile-name">${agent.name}</h1>
+                    <p class="agent-profile-title">${agent.title}</p>
+                  </div>
+
+                  <div class="agent-profile-meta">
+                    <span class="agent-profile-meta-item">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                      ${agent.location}
+                    </span>
+                    <span class="agent-profile-meta-item">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      ${agent.experience || agent.yearsExperience} years experience
+                    </span>
+                  </div>
+
+                  <div class="agent-profile-stats-row">
+                    <div class="agent-stat-box">
+                      <span class="agent-stat-box-value">${agent.listings}</span>
+                      <span class="agent-stat-box-label">Active Listings</span>
+                    </div>
+                    <div class="agent-stat-box">
+                      <span class="agent-stat-box-value">${agent.soldProperties || agent.totalSales}</span>
+                      <span class="agent-stat-box-label">Properties Sold</span>
+                    </div>
+                    <div class="agent-stat-box">
+                      <span class="agent-stat-box-value">${agent.rating}</span>
+                      <span class="agent-stat-box-label">Rating</span>
+                    </div>
+                  </div>
+
+                  <div class="agent-profile-specialties">${specialtiesHTML}</div>
+
+                  <span class="license-tag">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    License No: ${agent.licenseNo || "N/A"}
+                  </span>
+
+                  <div class="agent-profile-actions">
+                    <a href="tel:${agent.phone}" class="btn btn-outline">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.13 11.88 19.79 19.79 0 0 1 1.06 3.18 2 2 0 0 1 3.04 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"></path>
+                      </svg>
+                      Call Agent
+                    </a>
+                    <a href="mailto:${agent.email}" class="btn btn-outline">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                      </svg>
+                      Send Email
+                    </a>
+                    <button class="btn btn-primary" onclick="document.getElementById('inquirySection').scrollIntoView({behavior:'smooth'})">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                      </svg>
+                      Send Inquiry
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bio + Sidebar -->
+          <section class="agent-bio-section">
+            <div class="container">
+              <div class="section-grid">
+
+                <!-- Left: Bio + Listings -->
+                <div style="display:flex;flex-direction:column;gap:2rem">
+
+                  <!-- About -->
+                  <div class="content-card">
+                    <h2>About ${agent.firstName || agent.name.split(" ")[0]}</h2>
+                    <p class="agent-bio-text">${agent.bio}</p>
+                  </div>
+
+                  <!-- Active listings -->
+                  <div class="agent-listings-section">
+                    <div class="section-header">
+                      <h2 style="font-size:1.2rem;font-weight:700;color:var(--foreground,#0f172a)">Active Listings</h2>
+                      <span class="badge badge-secondary">${agentProperties.length} properties</span>
+                    </div>
+                    ${listingsHTML}
+                  </div>
+                </div>
+
+                <!-- Right: Contact Sidebar -->
+                <div id="inquirySection">
+                  <div class="contact-sidebar-card">
+                    <div class="contact-sidebar-card-header">
+                      <h3>Contact ${agent.firstName || agent.name.split(" ")[0]}</h3>
+                    </div>
+                    <div class="contact-sidebar-card-body">
+
+                      <a href="tel:${agent.phone}" class="contact-item" style="text-decoration:none">
+                        <span class="contact-item-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.13 11.88 19.79 19.79 0 0 1 1.06 3.18 2 2 0 0 1 3.04 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"></path>
+                          </svg>
+                        </span>
+                        <span>${agent.phone}</span>
+                      </a>
+
+                      <a href="mailto:${agent.email}" class="contact-item" style="text-decoration:none">
+                        <span class="contact-item-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                          </svg>
+                        </span>
+                        <span>${agent.email}</span>
+                      </a>
+
+                      <div class="contact-item">
+                        <span class="contact-item-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                          </svg>
+                        </span>
+                        <span>${agent.location}</span>
+                      </div>
+
+                      <hr class="contact-divider" />
+
+                      <!-- Quick inquiry form -->
+                      <form class="inquiry-form" onsubmit="handleInquiry(event, '${agent.name}')">
+                        <div class="form-group">
+                          <label for="inqName">Your Name</label>
+                          <input type="text" id="inqName" placeholder="John Smith" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="inqEmail">Email Address</label>
+                          <input type="email" id="inqEmail" placeholder="john@example.com" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="inqPhone">Phone (optional)</label>
+                          <input type="tel" id="inqPhone" placeholder="+27 82 000 0000" />
+                        </div>
+                        <div class="form-group">
+                          <label for="inqMessage">Message</label>
+                          <textarea id="inqMessage" placeholder="Hi, I'm interested in working with you..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%">
+                          Send Inquiry
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderNotFound() {
+        document.getElementById("agentMain").innerHTML = `
+          <div class="container agent-not-found">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--muted-foreground,#94a3b8)" stroke-width="1.5" style="margin:0 auto 1rem;display:block">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <h1>Agent Not Found</h1>
+            <p>The agent profile you're looking for doesn't exist or may have been removed.</p>
+            <a href="agents.html" class="btn btn-primary">Browse All Agents</a>
+          </div>
+        `;
+      }
+
+      function handleInquiry(e, agentName) {
+        e.preventDefault();
+        showToast(
+          "Message sent to " + agentName + "! They will be in touch shortly.",
+        );
+        e.target.reset();
+      }
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        const id = getAgentId();
+        let agent = null;
+
+        try {
+          const raw = await fetchAgent(id);
+          if (raw) {
+            agent = typeof adaptAgent === "function" ? adaptAgent(raw) : raw;
+          }
+        } catch (_) {
+          agent = getAgentById(id);
+        }
+
+        if (!agent) agent = getAgentById(id);
+
+        if (agent) {
+          await renderPage(agent);
+        } else {
+          renderNotFound();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+# Real credentials — never commit this
+api/config.php
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

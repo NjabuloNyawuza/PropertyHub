@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account - PropertyHub</title>
+    <meta
+      name="description"
+      content="Join PropertyHub to find your dream home."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="auth-page">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span>PropertyHub</span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost hide-mobile">Sign In</a>
+          <a href="register.html" class="btn btn-primary hide-mobile"
+            >Get Started</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-container">
+        <!-- Logo -->
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <h1 class="auth-title">Create Your Account</h1>
+          <p class="auth-subtitle">Join PropertyHub to find your dream home</p>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-card">
+          <div id="error-message" class="auth-error" style="display: none">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="error-text"></span>
+          </div>
+
+          <form
+            id="register-form"
+            class="auth-form"
+            onsubmit="handleRegister(event)"
+          >
+            <!-- Name Fields -->
+            <div class="auth-row">
+              <div class="form-group">
+                <label for="firstName" class="form-label">First Name</label>
+                <div class="form-input-icon">
+                  <svg
+                    class="icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <input
+                    type="text"
+                    id="firstName"
+                    class="form-input"
+                    placeholder="John"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  class="form-input"
+                  placeholder="Doe"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <div class="form-input-icon">
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  ></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-input"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="phone" class="form-label"
+                >Phone Number (Optional)</label
+              >
+              <div class="form-input-icon">
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  ></path>
+                </svg>
+                <input
+                  type="tel"
+                  id="phone"
+                  class="form-input"
+                  placeholder="+27 11 234 5678"
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <div class="form-input-icon" style="position: relative">
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect
+                    x="3"
+                    y="11"
+                    width="18"
+                    height="11"
+                    rx="2"
+                    ry="2"
+                  ></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input
+                  type="password"
+                  id="password"
+                  class="form-input"
+                  placeholder="Create a strong password"
+                  required
+                  oninput="checkPassword()"
+                  style="padding-right: 3rem"
+                />
+                <button
+                  type="button"
+                  onclick="togglePassword('password')"
+                  style="
+                    position: absolute;
+                    right: 0.75rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    color: var(--muted-foreground);
+                  "
+                >
+                  <svg
+                    id="eye-icon-1"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <!-- Password Requirements -->
+              <div
+                id="password-requirements"
+                class="password-requirements"
+                style="display: none"
+              >
+                <div class="password-requirement" data-req="length">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  At least 8 characters
+                </div>
+                <div class="password-requirement" data-req="number">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Contains a number
+                </div>
+                <div class="password-requirement" data-req="upper">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Contains uppercase
+                </div>
+                <div class="password-requirement" data-req="lower">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Contains lowercase
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label for="confirmPassword" class="form-label"
+                >Confirm Password</label
+              >
+              <div class="form-input-icon" style="position: relative">
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect
+                    x="3"
+                    y="11"
+                    width="18"
+                    height="11"
+                    rx="2"
+                    ry="2"
+                  ></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  class="form-input"
+                  placeholder="Confirm your password"
+                  required
+                  style="padding-right: 3rem"
+                />
+                <button
+                  type="button"
+                  onclick="togglePassword('confirmPassword')"
+                  style="
+                    position: absolute;
+                    right: 0.75rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    color: var(--muted-foreground);
+                  "
+                >
+                  <svg
+                    id="eye-icon-2"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <p
+                id="password-match-error"
+                class="form-error"
+                style="display: none; margin-top: 0.25rem"
+              >
+                Passwords do not match
+              </p>
+            </div>
+
+            <!-- Terms -->
+            <label class="form-checkbox">
+              <input type="checkbox" id="terms" required />
+              <span class="text-sm text-muted">
+                I agree to the
+                <a href="#" class="text-primary">Terms of Service</a> and
+                <a href="#" class="text-primary">Privacy Policy</a>
+              </span>
+            </label>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              id="submit-btn"
+              class="btn btn-primary btn-lg w-full"
+            >
+              Create Account
+            </button>
+          </form>
+
+          <!-- Login Link -->
+          <p class="auth-footer">
+            Already have an account? <a href="login.html">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0">
+          <p class="footer-copyright">
+            &copy; 2026 PropertyHub. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+      let showPasswords = { password: false, confirmPassword: false };
+
+      function togglePassword(field) {
+        showPasswords[field] = !showPasswords[field];
+        const input = document.getElementById(field);
+        const iconNum = field === "password" ? "1" : "2";
+        const icon = document.getElementById(`eye-icon-${iconNum}`);
+
+        input.type = showPasswords[field] ? "text" : "password";
+        icon.innerHTML = showPasswords[field]
+          ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+          : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+      }
+
+      function checkPassword() {
+        const password = document.getElementById("password").value;
+        const reqDiv = document.getElementById("password-requirements");
+
+        if (password.length > 0) {
+          reqDiv.style.display = "grid";
+
+          const requirements = {
+            length: password.length >= 8,
+            number: /\d/.test(password),
+            upper: /[A-Z]/.test(password),
+            lower: /[a-z]/.test(password),
+          };
+
+          for (const [req, met] of Object.entries(requirements)) {
+            const el = document.querySelector(`[data-req="${req}"]`);
+            el.classList.toggle("met", met);
+          }
+        } else {
+          reqDiv.style.display = "none";
+        }
+      }
+
+      function validatePassword() {
+        const password = document.getElementById("password").value;
+        return (
+          password.length >= 8 &&
+          /\d/.test(password) &&
+          /[A-Z]/.test(password) &&
+          /[a-z]/.test(password)
+        );
+      }
+
+      async function handleRegister(event) {
+        event.preventDefault();
+
+        const firstName = document.getElementById("firstName").value;
+        const lastName = document.getElementById("lastName").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+        const terms = document.getElementById("terms").checked;
+
+        const submitBtn = document.getElementById("submit-btn");
+        const errorDiv = document.getElementById("error-message");
+        const errorText = document.getElementById("error-text");
+        const matchError = document.getElementById("password-match-error");
+
+        errorDiv.style.display = "none";
+        matchError.style.display = "none";
+
+        if (!validatePassword()) {
+          errorText.textContent = "Please meet all password requirements";
+          errorDiv.style.display = "flex";
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          matchError.style.display = "block";
+          return;
+        }
+
+        if (!terms) {
+          errorText.textContent = "Please agree to the terms and conditions";
+          errorDiv.style.display = "flex";
+          return;
+        }
+
+        submitBtn.innerHTML = '<span class="spinner"></span>';
+        submitBtn.disabled = true;
+
+        try {
+          const phone = document.getElementById("phone")?.value || "";
+          await registerUser(firstName, lastName, email, password, phone);
+          window.location.href = "index.html";
+        } catch (err) {
+          errorText.textContent =
+            err.message || "Registration failed. Please try again.";
+          errorDiv.style.display = "flex";
+          submitBtn.innerHTML = "Create Account";
+          submitBtn.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>

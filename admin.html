@@ -1,0 +1,2610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - PropertyHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --background: #faf9f7;
+        --foreground: #2d2a26;
+        --card: #ffffff;
+        --primary: #8b5a2b;
+        --primary-light: rgba(139, 90, 43, 0.1);
+        --muted: #f0ede8;
+        --muted-fg: #6b6560;
+        --border: #ddd8d0;
+        --accent: #2d6a4f;
+        --destructive: #dc2626;
+        --sidebar-bg: #2d2420;
+        --sidebar-fg: #f0ede8;
+        --sidebar-active: #8b5a2b;
+        --sidebar-hover: #3d3028;
+        --radius: 0.75rem;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        color: var(--foreground);
+        background: var(--background);
+      }
+
+      /* ── Layout ── */
+      .admin-layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ── Sidebar ── */
+      .sidebar {
+        width: 260px;
+        min-width: 260px;
+        background: var(--sidebar-bg);
+        color: var(--sidebar-fg);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 100;
+        transition: transform 0.3s;
+      }
+      .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 1.1rem 1.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-decoration: none;
+        color: var(--sidebar-fg);
+      }
+      .sidebar-logo-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        background: var(--primary);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sidebar-logo-icon svg {
+        width: 20px;
+        height: 20px;
+        color: #fff;
+      }
+      .sidebar-logo span {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+      .sidebar-nav {
+        flex: 1;
+        padding: 1rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        overflow-y: auto;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0.65rem 0.875rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        color: rgba(240, 237, 232, 0.7);
+        border: none;
+        background: none;
+        width: 100%;
+        text-align: left;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .nav-item svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      .nav-item:hover {
+        background: var(--sidebar-hover);
+        color: var(--sidebar-fg);
+      }
+      .nav-item.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      .sidebar-footer {
+        padding: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .sidebar-close {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--sidebar-fg);
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      /* ── Main ── */
+      .main-content {
+        margin-left: 260px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* ── Top bar ── */
+      .topbar {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 1.5rem;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 6px;
+      }
+      .mobile-menu-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+      .topbar h1 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+      .admin-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      /* ── Page content ── */
+      .page-content {
+        flex: 1;
+        padding: 1.5rem;
+      }
+
+      /* ── Stat cards ── */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .stat-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+      }
+      .stat-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+      .stat-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--primary-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stat-icon-box svg {
+        width: 22px;
+        height: 22px;
+        color: var(--primary);
+      }
+      .stat-change {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .stat-value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--foreground);
+      }
+      .stat-label {
+        font-size: 0.82rem;
+        color: var(--muted-fg);
+        margin-top: 2px;
+      }
+
+      /* ── Card ── */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .card-header h2 {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .card-header a,
+      .card-header button.link-btn {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--primary);
+        text-decoration: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      .card-header a:hover,
+      .card-header button.link-btn:hover {
+        text-decoration: underline;
+      }
+
+      /* ── Table ── */
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      thead tr {
+        background: #f8f6f3;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        padding: 0.7rem 1rem;
+        text-align: left;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted-fg);
+        white-space: nowrap;
+      }
+      td {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: #faf8f5;
+      }
+      .prop-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .prop-thumb {
+        width: 52px;
+        height: 38px;
+        border-radius: 6px;
+        object-fit: cover;
+        background: var(--muted);
+        flex-shrink: 0;
+      }
+      .prop-thumb-placeholder {
+        width: 52px;
+        height: 38px;
+        border-radius: 6px;
+        background: var(--muted);
+        flex-shrink: 0;
+      }
+      .prop-name {
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 200px;
+      }
+      .prop-loc {
+        font-size: 0.75rem;
+        color: var(--muted-fg);
+      }
+      .user-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .user-initials {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .agent-photo {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .rating-cell {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .star-icon {
+        width: 14px;
+        height: 14px;
+        color: #f59e0b;
+        fill: #f59e0b;
+      }
+
+      /* ── Badges ── */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: capitalize;
+      }
+      .badge-success {
+        background: rgba(45, 106, 79, 0.12);
+        color: var(--accent);
+      }
+      .badge-warning {
+        background: rgba(245, 158, 11, 0.12);
+        color: #d97706;
+      }
+      .badge-secondary {
+        background: var(--muted);
+        color: var(--muted-fg);
+      }
+      .badge-blue {
+        background: rgba(59, 130, 246, 0.12);
+        color: #2563eb;
+      }
+      .badge-purple {
+        background: rgba(139, 92, 246, 0.12);
+        color: #7c3aed;
+      }
+
+      /* ── Toolbar ── */
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      .search-box {
+        position: relative;
+        flex: 1;
+        max-width: 380px;
+      }
+      .search-box svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        color: var(--muted-fg);
+        pointer-events: none;
+      }
+      .search-box input {
+        width: 100%;
+        height: 38px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--card);
+        padding: 0 12px 0 34px;
+        font-size: 0.875rem;
+        color: var(--foreground);
+        outline: none;
+      }
+      .search-box input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(139, 90, 43, 0.1);
+      }
+
+      /* ── Buttons ── */
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.55rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+      .btn-primary svg {
+        width: 16px;
+        height: 16px;
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--card);
+        color: var(--foreground);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.55rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn-outline:hover {
+        background: var(--muted);
+      }
+      .btn-icon {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: var(--muted-fg);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .btn-icon svg {
+        width: 15px;
+        height: 15px;
+      }
+      .btn-icon:hover {
+        background: var(--muted);
+        color: var(--foreground);
+      }
+      .btn-icon-danger:hover {
+        background: rgba(220, 38, 38, 0.1);
+        color: var(--destructive);
+      }
+      .btn-icon-success:hover {
+        background: rgba(45, 106, 79, 0.1);
+        color: var(--accent);
+      }
+      .actions-cell {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      /* ── Agent cards ── */
+      .agents-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+      .agent-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+      }
+      .agent-card-top {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1rem;
+      }
+      .agent-card-photo {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .agent-card-photo-placeholder {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 1.2rem;
+      }
+      .agent-card-name {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      .agent-card-spec {
+        font-size: 0.8rem;
+        color: var(--primary);
+        margin-top: 2px;
+      }
+      .agent-card-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .agent-stat-val {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .agent-stat-lbl {
+        font-size: 0.75rem;
+        color: var(--muted-fg);
+      }
+      .agent-card-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .agent-card-actions .btn-outline,
+      .agent-card-actions .btn-primary {
+        flex: 1;
+        justify-content: center;
+      }
+
+      /* ── Empty state ── */
+      .empty-state {
+        padding: 3rem;
+        text-align: center;
+      }
+      .empty-state svg {
+        width: 48px;
+        height: 48px;
+        color: var(--muted-fg);
+        margin: 0 auto 1rem;
+      }
+      .empty-state h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      .empty-state p {
+        font-size: 0.875rem;
+        color: var(--muted-fg);
+      }
+
+      /* ── Settings ── */
+      .settings-card {
+        max-width: 640px;
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+      }
+      .form-input {
+        width: 100%;
+        height: 40px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 0.875rem;
+        color: var(--foreground);
+        background: var(--background);
+        outline: none;
+      }
+      .form-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(139, 90, 43, 0.1);
+      }
+      .image-upload-area {
+        border: 2px dashed var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        background: var(--background);
+        color: var(--text-secondary, #666);
+      }
+      .image-upload-area:hover {
+        border-color: var(--primary);
+        background: rgba(139, 90, 43, 0.04);
+      }
+      .image-preview-thumb {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .image-preview-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .image-preview-thumb .remove-img {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+      .form-textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 0.875rem;
+        color: var(--foreground);
+        background: var(--background);
+        outline: none;
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+      }
+      .form-textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(139, 90, 43, 0.1);
+      }
+      .form-select {
+        width: 100%;
+        height: 40px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 0.875rem;
+        color: var(--foreground);
+        background: var(--background);
+        outline: none;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .form-row-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+      }
+
+      /* ── Modal ── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.45);
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .modal-overlay.active {
+        display: flex;
+      }
+      .modal {
+        background: var(--card);
+        border-radius: var(--radius);
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 1.5rem;
+        position: relative;
+      }
+      .modal-sm {
+        max-width: 380px;
+      }
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.25rem;
+      }
+      .modal-header h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 6px;
+        color: var(--muted-fg);
+      }
+      .modal-close:hover {
+        background: var(--muted);
+      }
+      .modal-close svg {
+        width: 18px;
+        height: 18px;
+      }
+      .modal-footer {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+      .modal-footer button {
+        flex: 1;
+        height: 40px;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+      }
+      .btn-cancel {
+        background: var(--background);
+        border: 1px solid var(--border) !important;
+        color: var(--foreground);
+      }
+      .btn-cancel:hover {
+        background: var(--muted);
+      }
+      .btn-confirm {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-confirm:hover {
+        opacity: 0.9;
+      }
+      .btn-danger {
+        background: var(--destructive);
+        color: #fff;
+      }
+      .btn-danger:hover {
+        opacity: 0.9;
+      }
+      .checkboxes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.25rem;
+      }
+      .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      /* ── Mobile ── */
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+      }
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .sidebar-overlay.active {
+          display: block;
+        }
+        .sidebar-close {
+          display: block;
+        }
+        .main-content {
+          margin-left: 0;
+        }
+        .mobile-menu-btn {
+          display: flex;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .agents-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .agents-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-row,
+        .form-row-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ── Tabs ── */
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="closeSidebar()"
+    ></div>
+
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="20"
+              height="20"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span>PropertyHub</span>
+          <button
+            class="sidebar-close"
+            onclick="closeSidebar()"
+            style="margin-left: auto"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="18"
+              height="18"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </a>
+        <nav class="sidebar-nav">
+          <button
+            class="nav-item active"
+            data-tab="dashboard"
+            onclick="switchTab('dashboard', this)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            Dashboard
+          </button>
+          <button
+            class="nav-item"
+            data-tab="properties"
+            onclick="switchTab('properties', this)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            </svg>
+            Properties
+          </button>
+          <button
+            class="nav-item"
+            data-tab="users"
+            onclick="switchTab('users', this)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            Users
+          </button>
+          <button
+            class="nav-item"
+            data-tab="agents"
+            onclick="switchTab('agents', this)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M20 21a8 8 0 1 0-16 0" />
+            </svg>
+            Agents
+          </button>
+          <button
+            class="nav-item"
+            data-tab="inquiries"
+            onclick="switchTab('inquiries', this)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+              />
+            </svg>
+            Inquiries
+          </button>
+          <button
+            class="nav-item"
+            data-tab="settings"
+            onclick="switchTab('settings', this)"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+            Settings
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <button
+            class="nav-item"
+            onclick="window.location.href = 'index.html'"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" onclick="openSidebar()">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                width="22"
+                height="22"
+              >
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="admin-avatar">A</div>
+        </header>
+
+        <main class="page-content">
+          <!-- Dashboard Tab  -->
+          <div class="tab-content active" id="tab-dashboard">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <div class="stat-icon-box">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                    </svg>
+                  </div>
+                  <span class="stat-change">+12%</span>
+                </div>
+                <div class="stat-value" id="totalProperties">—</div>
+                <div class="stat-label">Total Properties</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <div class="stat-icon-box">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M20 21a8 8 0 1 0-16 0" />
+                    </svg>
+                  </div>
+                  <span class="stat-change">+3%</span>
+                </div>
+                <div class="stat-value" id="totalAgents">—</div>
+                <div class="stat-label">Active Agents</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <div class="stat-icon-box">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <line x1="12" y1="1" x2="12" y2="23" />
+                      <path
+                        d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                      />
+                    </svg>
+                  </div>
+                  <span class="stat-change">+18%</span>
+                </div>
+                <div class="stat-value" id="totalRevenue">—</div>
+                <div class="stat-label">Total Revenue</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-top">
+                  <div class="stat-icon-box">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                      <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                  </div>
+                  <span class="stat-change">+8%</span>
+                </div>
+                <div class="stat-value" id="totalInquiries">—</div>
+                <div class="stat-label">New Inquiries</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Recent Properties</h2>
+                <button
+                  class="link-btn"
+                  onclick="
+                    switchTab(
+                      'properties',
+                      document.querySelector('[data-tab=properties]'),
+                    )
+                  "
+                >
+                  View All
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Property</th>
+                      <th>Price</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentPropertiesBody">
+                    <tr>
+                      <td
+                        colspan="4"
+                        style="
+                          text-align: center;
+                          color: var(--muted-fg);
+                          padding: 2rem;
+                        "
+                      >
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Properties Tab -->
+          <div class="tab-content" id="tab-properties">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search properties..."
+                  id="propertySearch"
+                  oninput="filterProperties()"
+                />
+              </div>
+              <button class="btn-primary" onclick="openAddPropertyModal()">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Property
+              </button>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Property</th>
+                      <th>Type</th>
+                      <th>Price</th>
+                      <th>Status</th>
+                      <th>Agent</th>
+                      <th style="text-align: right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="propertiesTableBody">
+                    <tr>
+                      <td
+                        colspan="6"
+                        style="
+                          text-align: center;
+                          color: var(--muted-fg);
+                          padding: 2rem;
+                        "
+                      >
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!--  Users Tab  -->
+          <div class="tab-content" id="tab-users">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search users..."
+                  id="userSearch"
+                  oninput="filterUsers()"
+                />
+              </div>
+              <button class="btn-primary" onclick="openAddUserModal()">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add User
+              </button>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Joined</th>
+                      <th style="text-align: right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usersTableBody">
+                    <tr>
+                      <td
+                        colspan="6"
+                        style="
+                          text-align: center;
+                          color: var(--muted-fg);
+                          padding: 2rem;
+                        "
+                      >
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agents Tab -->
+          <div class="tab-content" id="tab-agents">
+            <div class="toolbar">
+              <span
+                style="font-size: 0.875rem; color: var(--muted-fg)"
+                id="agentsCount"
+              ></span>
+              <button class="btn-primary" onclick="openAddAgentModal()">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Agent
+              </button>
+            </div>
+            <div class="agents-grid" id="agentsGrid">
+              <p style="color: var(--muted-fg)">Loading...</p>
+            </div>
+          </div>
+
+          <!-- Inquiries tab -->
+          <div class="tab-content" id="tab-inquiries">
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Contact</th>
+                      <th>Property</th>
+                      <th>Message</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th style="text-align: right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inquiriesTableBody">
+                    <tr>
+                      <td
+                        colspan="6"
+                        style="
+                          text-align: center;
+                          color: var(--muted-fg);
+                          padding: 2rem;
+                        "
+                      >
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings tab -->
+          <div class="tab-content" id="tab-settings">
+            <div class="card settings-card" style="padding: 1.5rem">
+              <h2
+                style="
+                  font-size: 1.05rem;
+                  font-weight: 600;
+                  margin-bottom: 1.25rem;
+                "
+              >
+                Account Settings
+              </h2>
+              <div class="form-group">
+                <label class="form-label">Site Name</label>
+                <input type="text" class="form-input" value="PropertyHub" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contact Email</label>
+                <input
+                  type="email"
+                  class="form-input"
+                  value="admin@propertyhub.com"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" value="+27 11 234 5678" />
+              </div>
+              <button
+                class="btn-primary"
+                style="
+                  width: 100%;
+                  justify-content: center;
+                  height: 42px;
+                  margin-top: 0.5rem;
+                "
+                onclick="alert('Settings saved!')"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Property modal -->
+    <div class="modal-overlay" id="propertyModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="propertyModalTitle">Add New Property</h3>
+          <button class="modal-close" onclick="closeModal('propertyModal')">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <form id="propertyForm" onsubmit="handlePropertySubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Property Title</label>
+            <input
+              type="text"
+              name="title"
+              id="propertyTitle"
+              class="form-input"
+              placeholder="Enter property title"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Property Type</label>
+              <select name="type" id="propertyType" class="form-select">
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Condo">Condo</option>
+                <option value="Townhouse">Townhouse</option>
+                <option value="Land">Land</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Listing Type</label>
+              <select
+                name="listingType"
+                id="propertyListingType"
+                class="form-select"
+              >
+                <option value="sale">For Sale</option>
+                <option value="rent">For Rent</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Price</label>
+              <input
+                type="number"
+                name="price"
+                id="propertyPrice"
+                class="form-input"
+                placeholder="0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Agent</label>
+              <select
+                name="agentId"
+                id="propertyAgent"
+                class="form-select"
+              ></select>
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label">Bedrooms</label>
+              <input
+                type="number"
+                name="bedrooms"
+                id="propertyBedrooms"
+                class="form-input"
+                placeholder="0"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bathrooms</label>
+              <input
+                type="number"
+                name="bathrooms"
+                id="propertyBathrooms"
+                class="form-input"
+                placeholder="0"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Area (sqft)</label>
+              <input
+                type="number"
+                name="area"
+                id="propertyArea"
+                class="form-input"
+                placeholder="0"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <input
+              type="text"
+              name="address"
+              id="propertyAddress"
+              class="form-input"
+              placeholder="Street address"
+              required
+            />
+          </div>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input
+                type="text"
+                name="city"
+                id="propertyCity"
+                class="form-input"
+                placeholder="City"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">State</label>
+              <input
+                type="text"
+                name="state"
+                id="propertyState"
+                class="form-input"
+                placeholder="State"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Zip Code</label>
+              <input
+                type="text"
+                name="zipCode"
+                id="propertyZip"
+                class="form-input"
+                placeholder="00000"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea
+              name="description"
+              id="propertyDescription"
+              class="form-textarea"
+              placeholder="Property description..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Property Images</label>
+            <div
+              class="image-upload-area"
+              id="imageUploadArea"
+              onclick="document.getElementById('propertyImages').click()"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                width="32"
+                height="32"
+              >
+                <path
+                  d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <p
+                style="
+                  margin: 6px 0 2px;
+                  font-weight: 500;
+                  color: var(--text-primary, #1a1a1a);
+                "
+              >
+                Click to upload images
+              </p>
+              <p style="margin: 0; font-size: 12px; color: #888">
+                JPG, PNG, WEBP — up to 5MB each
+              </p>
+            </div>
+            <input
+              type="file"
+              id="propertyImages"
+              name="images"
+              accept="image/*"
+              multiple
+              style="display: none"
+              onchange="handleImagePreview(event)"
+            />
+            <div
+              id="imagePreviewContainer"
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"
+            ></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amenities</label>
+            <div class="checkboxes">
+              <label class="checkbox-label"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Swimming Pool"
+                />
+                Swimming Pool</label
+              >
+              <label class="checkbox-label"
+                ><input type="checkbox" name="amenities" value="Garage" />
+                Garage</label
+              >
+              <label class="checkbox-label"
+                ><input type="checkbox" name="amenities" value="Garden" />
+                Garden</label
+              >
+              <label class="checkbox-label"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Air Conditioning"
+                />
+                Air Conditioning</label
+              >
+              <label class="checkbox-label"
+                ><input type="checkbox" name="amenities" value="Gym" />
+                Gym</label
+              >
+              <label class="checkbox-label"
+                ><input type="checkbox" name="amenities" value="Security" />
+                Security</label
+              >
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('propertyModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-confirm">Save Property</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- User modal -->
+    <div class="modal-overlay" id="userModal">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3 id="userModalTitle">Add New User</h3>
+          <button class="modal-close" onclick="closeModal('userModal')">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <form id="userForm" onsubmit="handleUserSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input
+                type="text"
+                name="firstName"
+                id="userFirstName"
+                class="form-input"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input
+                type="text"
+                name="lastName"
+                id="userLastName"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              name="email"
+              id="userEmail"
+              class="form-input"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Role</label>
+              <select name="role" id="userRole" class="form-select">
+                <option value="user">buyer</option>
+                <option value="agent">agent</option>
+                <option value="admin">admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select name="status" id="userStatus" class="form-select">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('userModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-confirm">Save User</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Agent modal -->
+    <div class="modal-overlay" id="agentModal">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3 id="agentModalTitle">Add New Agent</h3>
+          <button class="modal-close" onclick="closeModal('agentModal')">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <form id="agentForm" onsubmit="handleAgentSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              name="name"
+              id="agentName"
+              class="form-input"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              name="email"
+              id="agentEmail"
+              class="form-input"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input
+              type="text"
+              name="phone"
+              id="agentPhone"
+              class="form-input"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea name="bio" id="agentBio" class="form-textarea"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Specializations</label>
+            <div class="checkboxes">
+              <label class="checkbox-label"
+                ><input
+                  type="checkbox"
+                  name="specializations"
+                  value="Luxury Homes"
+                />
+                Luxury Homes</label
+              >
+              <label class="checkbox-label"
+                ><input
+                  type="checkbox"
+                  name="specializations"
+                  value="First-Time Buyers"
+                />
+                First-Time Buyers</label
+              >
+              <label class="checkbox-label"
+                ><input
+                  type="checkbox"
+                  name="specializations"
+                  value="Investment Properties"
+                />
+                Investment Properties</label
+              >
+              <label class="checkbox-label"
+                ><input
+                  type="checkbox"
+                  name="specializations"
+                  value="Commercial"
+                />
+                Commercial</label
+              >
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('agentModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-confirm">Save Agent</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3>Confirm Delete</h3>
+          <button class="modal-close" onclick="closeModal('deleteModal')">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <p
+          id="deleteMessage"
+          style="font-size: 0.875rem; color: var(--muted-fg)"
+        >
+          Are you sure you want to delete this item?
+        </p>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal('deleteModal')">
+            Cancel
+          </button>
+          <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+      let dbProperties = [],
+        dbUsers = [],
+        dbAgents = [],
+        dbInquiries = [];
+      let editingPropertyId = null,
+        editingUserId = null,
+        editingAgentId = null;
+      let deleteCallback = null;
+      let currentTab = "dashboard";
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        await loadAllData();
+      });
+
+      async function loadAllData() {
+        await Promise.all([
+          loadAdminStats(),
+          loadPropertiesTable(),
+          loadUsersTable(),
+          loadAgentsTable(),
+          loadInquiriesTable(),
+        ]);
+        populateAgentSelect();
+      }
+
+      function switchTab(tabId, btn) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById("tab-" + tabId).classList.add("active");
+        if (btn) btn.classList.add("active");
+        document.getElementById("pageTitle").textContent =
+          tabId.charAt(0).toUpperCase() + tabId.slice(1);
+        currentTab = tabId;
+        closeSidebar();
+      }
+
+      function openSidebar() {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("sidebarOverlay").classList.add("active");
+      }
+      function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebarOverlay").classList.remove("active");
+      }
+
+      async function loadAdminStats() {
+        try {
+          const stats = await fetchAdminStats();
+          document.getElementById("totalProperties").textContent =
+            stats.total_properties;
+          document.getElementById("totalAgents").textContent =
+            stats.total_agents;
+          document.getElementById("totalInquiries").textContent =
+            stats.new_inquiries;
+          const v = Number(stats.total_portfolio_value);
+          document.getElementById("totalRevenue").textContent =
+            v >= 1000000
+              ? "R" + (v / 1000000).toFixed(1) + "M"
+              : "R" + v.toLocaleString();
+        } catch (e) {
+          console.error("Stats error:", e);
+        }
+      }
+
+      function formatPrice(price) {
+        if (price >= 1000000) return "R" + (price / 1000000).toFixed(1) + "M";
+        if (price >= 1000) return "R" + (price / 1000).toFixed(0) + "K";
+        return "R" + price.toLocaleString();
+      }
+
+      async function loadPropertiesTable() {
+        try {
+          dbProperties = await fetchProperties();
+          renderPropertiesTable(dbProperties);
+          renderRecentProperties(dbProperties.slice(0, 5));
+        } catch (e) {
+          console.error("Properties error:", e);
+          document.getElementById("propertiesTableBody").innerHTML =
+            '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--muted-fg)">Failed to load properties</td></tr>';
+        }
+      }
+
+      function renderPropertiesTable(list) {
+        const tbody = document.getElementById("propertiesTableBody");
+        if (!list.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="6"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/></svg><h3>No properties found</h3><p>Try adjusting your search</p></div></td></tr>';
+          return;
+        }
+        tbody.innerHTML = list
+          .map(
+            (p) => `
+          <tr>
+            <td>
+              <div class="prop-cell">
+                ${p.images && p.images[0] ? `<img src="${p.images[0]}" class="prop-thumb" onerror="this.style.display='none'">` : '<div class="prop-thumb-placeholder"></div>'}
+                <div>
+                  <div class="prop-name">${p.title}</div>
+                  <div class="prop-loc">${p.city || ""}, ${p.state || ""}</div>
+                </div>
+              </div>
+            </td>
+            <td>${p.type || ""}</td>
+            <td><strong>${formatPrice(p.price)}${p.listingType === "rent" ? "/mo" : ""}</strong></td>
+            <td><span class="badge badge-${p.status === "active" ? "success" : p.status === "pending" ? "warning" : "secondary"}">${p.status}</span></td>
+            <td>${p.agent ? p.agent.name : "Unassigned"}</td>
+            <td>
+              <div class="actions-cell" style="justify-content:flex-end">
+                <a href="property-detail.html?id=${p.id}" class="btn-icon" title="View">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </a>
+                <button class="btn-icon" onclick="editProperty(${p.id})" title="Edit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button class="btn-icon btn-icon-danger" onclick="deleteProperty(${p.id})" title="Delete">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>`,
+          )
+          .join("");
+      }
+
+      function renderRecentProperties(list) {
+        document.getElementById("recentPropertiesBody").innerHTML = list
+          .map(
+            (p) => `
+          <tr>
+            <td>
+              <div class="prop-cell">
+                ${p.images && p.images[0] ? `<img src="${p.images[0]}" class="prop-thumb" onerror="this.style.display='none'">` : '<div class="prop-thumb-placeholder"></div>'}
+                <div>
+                  <div class="prop-name">${p.title}</div>
+                  <div class="prop-loc">${p.city || ""}, ${p.state || ""}</div>
+                </div>
+              </div>
+            </td>
+            <td><strong>R${p.price.toLocaleString()}</strong></td>
+            <td><span class="badge badge-${p.status === "active" ? "success" : "secondary"}">${p.status}</span></td>
+            <td style="color:var(--muted-fg)">${p.createdAt ? new Date(p.createdAt).toLocaleDateString() : "—"}</td>
+          </tr>`,
+          )
+          .join("");
+      }
+
+      function filterProperties() {
+        const q = document.getElementById("propertySearch").value.toLowerCase();
+        const filtered = dbProperties.filter(
+          (p) =>
+            p.title.toLowerCase().includes(q) ||
+            (p.city || "").toLowerCase().includes(q),
+        );
+        renderPropertiesTable(filtered);
+      }
+
+      async function loadUsersTable() {
+        try {
+          dbUsers = await fetchAdminUsers();
+          renderUsersTable(dbUsers);
+        } catch (e) {
+          console.error("Users error:", e);
+          document.getElementById("usersTableBody").innerHTML =
+            '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--muted-fg)">Failed to load users</td></tr>';
+        }
+      }
+
+      function renderUsersTable(list) {
+        const tbody = document.getElementById("usersTableBody");
+        tbody.innerHTML = list
+          .map(
+            (u) => `
+          <tr>
+            <td>
+              <div class="user-cell">
+                <div class="user-initials">${(u.firstName || "?")[0]}${(u.lastName || "?")[0]}</div>
+                <span>${u.firstName} ${u.lastName}</span>
+              </div>
+            </td>
+            <td>${u.email}</td>
+            <td><span class="badge badge-${u.role === "admin" ? "purple" : u.role === "agent" ? "blue" : "secondary"}">${u.role}</span></td>
+            <td><span class="badge badge-${u.status === "active" ? "success" : "secondary"}">${u.status}</span></td>
+            <td style="color:var(--muted-fg)">${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "—"}</td>
+            <td>
+              <div class="actions-cell" style="justify-content:flex-end">
+                <button class="btn-icon" onclick="editUser(${u.id})" title="Edit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button class="btn-icon btn-icon-danger" onclick="deleteUser(${u.id})" title="Delete">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>`,
+          )
+          .join("");
+      }
+
+      function filterUsers() {
+        const q = document.getElementById("userSearch").value.toLowerCase();
+        renderUsersTable(
+          dbUsers.filter((u) =>
+            `${u.firstName} ${u.lastName} ${u.email}`.toLowerCase().includes(q),
+          ),
+        );
+      }
+
+      async function loadAgentsTable() {
+        try {
+          dbAgents = await fetchAgents();
+          document.getElementById("agentsCount").textContent =
+            dbAgents.length + " agents";
+          document.getElementById("agentsGrid").innerHTML = dbAgents
+            .map(
+              (a) => `
+            <div class="agent-card">
+              <div class="agent-card-top">
+                ${a.photoUrl ? `<img src="${a.photoUrl}" class="agent-card-photo" onerror="this.outerHTML='<div class=agent-card-photo-placeholder>${(a.name || "?")[0]}</div>'">` : `<div class="agent-card-photo-placeholder">${(a.name || "?")[0]}</div>`}
+                <div>
+                  <div class="agent-card-name">${a.name}</div>
+                  <div class="agent-card-spec">${a.specializations ? a.specializations[0] : ""}</div>
+                </div>
+              </div>
+              <div class="agent-card-stats">
+                <div>
+                  <div class="agent-stat-val">${a.propertiesCount || 0}</div>
+                  <div class="agent-stat-lbl">Total Sales</div>
+                </div>
+                <div>
+                  <div class="agent-stat-val">${a.rating}</div>
+                  <div class="agent-stat-lbl">Rating</div>
+                </div>
+              </div>
+              <div class="agent-card-actions">
+                <button class="btn-outline" onclick="editAgent(${a.id})">Edit</button>
+                <a href="agent-detail.html?id=${a.id}" class="btn-primary" style="text-decoration:none;justify-content:center">View</a>
+              </div>
+            </div>`,
+            )
+            .join("");
+        } catch (e) {
+          console.error("Agents error:", e);
+        }
+      }
+
+      async function loadInquiriesTable() {
+        try {
+          dbInquiries = await fetchInquiries();
+          document.getElementById("inquiriesTableBody").innerHTML = dbInquiries
+            .map(
+              (i) => `
+            <tr>
+              <td>
+                <div><strong>${i.name}</strong><div style="font-size:0.75rem;color:var(--muted-fg)">${i.email}</div></div>
+              </td>
+              <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.propertyTitle || "—"}</td>
+              <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted-fg)">${(i.message || "").substring(0, 50)}...</td>
+              <td style="color:var(--muted-fg)">${i.createdAt ? new Date(i.createdAt).toLocaleDateString() : "—"}</td>
+              <td><span class="badge badge-${i.status === "new" ? "warning" : i.status === "responded" ? "success" : "secondary"}">${i.status}</span></td>
+              <td>
+                <div class="actions-cell" style="justify-content:flex-end">
+                  <button class="btn-icon" onclick="viewInquiry(${i.id})" title="View">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                  <button class="btn-icon btn-icon-success" onclick="markResolved(${i.id})" title="Mark Resolved">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <button class="btn-icon btn-icon-danger" onclick="deleteInquiry(${i.id})" title="Delete">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>`,
+            )
+            .join("");
+        } catch (e) {
+          console.error("Inquiries error:", e);
+        }
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      function populateAgentSelect() {
+        const sel = document.getElementById("propertyAgent");
+        sel.innerHTML =
+          '<option value="">Select agent</option>' +
+          dbAgents
+            .map((a) => `<option value="${a.id}">${a.name}</option>`)
+            .join("");
+      }
+
+      function openAddPropertyModal() {
+        editingPropertyId = null;
+        document.getElementById("propertyModalTitle").textContent =
+          "Add New Property";
+        document.getElementById("propertyForm").reset();
+        openModal("propertyModal");
+      }
+
+      function editProperty(id) {
+        const p = dbProperties.find((x) => x.id === id);
+        if (!p) return;
+        editingPropertyId = id;
+        document.getElementById("propertyModalTitle").textContent =
+          "Edit Property";
+        document.getElementById("propertyTitle").value = p.title;
+        document.getElementById("propertyType").value = p.type;
+        document.getElementById("propertyPrice").value = p.price;
+        document.getElementById("propertyListingType").value = p.listingType;
+        document.getElementById("propertyBedrooms").value = p.bedrooms;
+        document.getElementById("propertyBathrooms").value = p.bathrooms;
+        document.getElementById("propertyArea").value = p.area;
+        document.getElementById("propertyAgent").value = p.agentId;
+        document.getElementById("propertyAddress").value = p.address;
+        document.getElementById("propertyCity").value = p.city;
+        document.getElementById("propertyState").value = p.state;
+        document.getElementById("propertyZip").value = p.zipCode;
+        document.getElementById("propertyDescription").value = p.description;
+        document.querySelectorAll('input[name="amenities"]').forEach((cb) => {
+          cb.checked = (p.amenities || []).includes(cb.value);
+        });
+        openModal("propertyModal");
+      }
+
+      let selectedImageFiles = [];
+
+      function handleImagePreview(event) {
+        const files = Array.from(event.target.files);
+        files.forEach((file) => {
+          if (
+            !selectedImageFiles.find(
+              (f) => f.name === file.name && f.size === file.size,
+            )
+          ) {
+            selectedImageFiles.push(file);
+          }
+        });
+        renderImagePreviews();
+      }
+
+      function renderImagePreviews() {
+        const container = document.getElementById("imagePreviewContainer");
+        container.innerHTML = "";
+        selectedImageFiles.forEach((file, index) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const thumb = document.createElement("div");
+            thumb.className = "image-preview-thumb";
+            thumb.innerHTML = `
+              <img src="${e.target.result}" alt="preview">
+              <button type="button" class="remove-img" onclick="removeImage(${index})">×</button>
+            `;
+            container.appendChild(thumb);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function removeImage(index) {
+        selectedImageFiles.splice(index, 1);
+        renderImagePreviews();
+      }
+
+      async function uploadImages(propertyId) {
+        const uploaded = [];
+        for (let i = 0; i < selectedImageFiles.length; i++) {
+          const fd = new FormData();
+          fd.append("image", selectedImageFiles[i]);
+          fd.append("property_id", propertyId);
+          fd.append("is_primary", i === 0 ? "1" : "0");
+          fd.append("display_order", i + 1);
+          try {
+            const res = await fetch("api/upload_image.php", {
+              method: "POST",
+              body: fd,
+            });
+            const data = await res.json();
+            if (!res.ok || !data.image_url) {
+              console.error(
+                "Image upload error for",
+                selectedImageFiles[i].name,
+                ":",
+                data,
+              );
+              alert("Image upload failed: " + (data.error || "Unknown error"));
+            } else {
+              uploaded.push(data.image_url);
+            }
+          } catch (err) {
+            console.error(
+              "Image upload failed for",
+              selectedImageFiles[i].name,
+              err,
+            );
+          }
+        }
+        return uploaded;
+      }
+
+      async function handlePropertySubmit(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+
+        const amenities = [];
+        form
+          .querySelectorAll('input[name="amenities"]:checked')
+          .forEach((cb) => {
+            amenities.push(cb.value);
+          });
+
+        const typeMap = {
+          house: 1,
+          apartment: 2,
+          condo: 3,
+          townhouse: 4,
+          land: 5,
+          commercial: 6,
+        };
+        const selectedType =
+          formData.get("type") || document.getElementById("propertyType").value;
+        const typeId = typeMap[selectedType.toLowerCase()] || 1;
+
+        const payload = {
+          title: formData.get("title"),
+          type: selectedType,
+          typeId: typeId,
+          listingType:
+            formData.get("listingType") ||
+            document.getElementById("propertyListingType").value,
+          price: parseFloat(formData.get("price")),
+          agentId: parseInt(
+            formData.get("agentId") ||
+              document.getElementById("propertyAgent").value,
+          ),
+          bedrooms: parseInt(formData.get("bedrooms")) || 0,
+          bathrooms: parseInt(formData.get("bathrooms")) || 0,
+          area: parseInt(formData.get("area")) || 0,
+          address: formData.get("address"),
+          city: formData.get("city"),
+          state: formData.get("state"),
+          zipCode: formData.get("zipCode"),
+          description: formData.get("description") || "",
+          amenities: amenities,
+          status: "active",
+        };
+
+        const id = document.getElementById("propertyId")
+          ? document.getElementById("propertyId").value
+          : null;
+        const isEdit = !!id;
+
+        try {
+          const url = isEdit
+            ? `api/properties.php?id=${id}`
+            : "api/properties.php";
+          const method = isEdit ? "PUT" : "POST";
+
+          const response = await fetch(url, {
+            method: method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.error || "Failed to save property record.");
+          }
+
+          if (selectedImageFiles.length > 0 && result.id) {
+            await uploadImages(result.id);
+          }
+
+          alert(
+            isEdit
+              ? "Property updated successfully!"
+              : "Property added successfully!",
+          );
+          closeModal("propertyModal");
+          form.reset();
+          selectedImageFiles = [];
+          document.getElementById("imagePreviewContainer").innerHTML = "";
+
+          await loadPropertiesTable();
+        } catch (error) {
+          console.error("Error saving property:", error);
+          alert("Failed to save property: " + error.message);
+        }
+      }
+
+      function deleteProperty(id) {
+        document.getElementById("deleteMessage").textContent =
+          "Are you sure you want to delete this property? This action cannot be undone.";
+        document.getElementById("confirmDeleteBtn").onclick = async () => {
+          await fetch(`api/properties.php?id=${id}`, { method: "DELETE" });
+          closeModal("deleteModal");
+          await loadPropertiesTable();
+          await loadAdminStats();
+        };
+        openModal("deleteModal");
+      }
+
+      function openAddUserModal() {
+        editingUserId = null;
+        document.getElementById("userModalTitle").textContent = "Add New User";
+        document.getElementById("userForm").reset();
+        openModal("userModal");
+      }
+
+      function editUser(id) {
+        const u = dbUsers.find((x) => x.id === id);
+        if (!u) return;
+        editingUserId = id;
+        document.getElementById("userModalTitle").textContent = "Edit User";
+        document.getElementById("userFirstName").value = u.firstName;
+        document.getElementById("userLastName").value = u.lastName;
+        document.getElementById("userEmail").value = u.email;
+        document.getElementById("userRole").value = u.role;
+        document.getElementById("userStatus").value = u.status;
+        openModal("userModal");
+      }
+
+      async function handleUserSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const data = {
+          firstName: fd.get("firstName"),
+          lastName: fd.get("lastName"),
+          email: fd.get("email"),
+          role: fd.get("role"),
+          status: fd.get("status"),
+        };
+        try {
+          if (editingUserId) {
+            await updateAdminUser(editingUserId, data);
+            alert("User updated!");
+          } else {
+            await createAdminUser(data);
+            alert("User added!");
+          }
+          closeModal("userModal");
+          await loadUsersTable();
+          await loadAdminStats();
+        } catch (err) {
+          alert("Failed: " + err.message);
+        }
+      }
+
+      function deleteUser(id) {
+        document.getElementById("deleteMessage").textContent =
+          "Delete this user? This cannot be undone.";
+        document.getElementById("confirmDeleteBtn").onclick = async () => {
+          await deleteAdminUser(id);
+          closeModal("deleteModal");
+          await loadUsersTable();
+          await loadAdminStats();
+        };
+        openModal("deleteModal");
+      }
+
+      function openAddAgentModal() {
+        editingAgentId = null;
+        document.getElementById("agentModalTitle").textContent =
+          "Add New Agent";
+        document.getElementById("agentForm").reset();
+        openModal("agentModal");
+      }
+
+      function editAgent(id) {
+        const a = dbAgents.find((x) => x.id === id);
+        if (!a) return;
+        editingAgentId = id;
+        document.getElementById("agentModalTitle").textContent = "Edit Agent";
+        document.getElementById("agentName").value = a.name;
+        document.getElementById("agentEmail").value = a.email;
+        document.getElementById("agentPhone").value = a.phone;
+        document.getElementById("agentBio").value = a.bio;
+        document
+          .querySelectorAll('input[name="specializations"]')
+          .forEach((cb) => {
+            cb.checked = (a.specializations || []).includes(cb.value);
+          });
+        openModal("agentModal");
+      }
+
+      async function handleAgentSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const specs = [
+          ...document.querySelectorAll('input[name="specializations"]:checked'),
+        ].map((cb) => cb.value);
+        const data = {
+          name: fd.get("name"),
+          email: fd.get("email"),
+          phone: fd.get("phone"),
+          bio: fd.get("bio"),
+          specializations: specs,
+        };
+        try {
+          if (editingAgentId) {
+            await fetch(`api/agents.php?id=${editingAgentId}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            alert("Agent updated!");
+          } else {
+            await fetch("api/agents.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            alert("Agent added!");
+          }
+          closeModal("agentModal");
+          await loadAgentsTable();
+          populateAgentSelect();
+        } catch (err) {
+          alert("Failed: " + err.message);
+        }
+      }
+
+      function deleteAgent(id) {
+        document.getElementById("deleteMessage").textContent =
+          "Delete this agent? This cannot be undone.";
+        document.getElementById("confirmDeleteBtn").onclick = async () => {
+          await fetch(`api/agents.php?id=${id}`, { method: "DELETE" });
+          closeModal("deleteModal");
+          await loadAgentsTable();
+          populateAgentSelect();
+        };
+        openModal("deleteModal");
+      }
+
+      function viewInquiry(id) {
+        const i = dbInquiries.find((x) => x.id === id);
+        if (!i) return;
+        alert(
+          `From: ${i.name}\nEmail: ${i.email}\nPhone: ${i.phone || "—"}\nProperty: ${i.propertyTitle || "—"}\n\nMessage:\n${i.message}`,
+        );
+      }
+
+      async function markResolved(id) {
+        try {
+          await resolveInquiry(id);
+          await loadInquiriesTable();
+          await loadAdminStats();
+        } catch (e) {
+          alert("Failed.");
+        }
+      }
+
+      function deleteInquiry(id) {
+        document.getElementById("deleteMessage").textContent =
+          "Delete this inquiry? This cannot be undone.";
+        document.getElementById("confirmDeleteBtn").onclick = async () => {
+          try {
+            await deleteInquiryAPI(id);
+            closeModal("deleteModal");
+            await loadInquiriesTable();
+            await loadAdminStats();
+          } catch (e) {
+            alert("Failed.");
+          }
+        };
+        openModal("deleteModal");
+      }
+    </script>
+  </body>
+</html>

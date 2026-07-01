@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Property Details - PropertyHub</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-content">
+        <a href="index.html" class="logo">
+          <svg
+            class="logo-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>PropertyHub</span>
+        </a>
+        <nav class="nav-desktop">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="properties.html" class="nav-link active">Properties</a>
+          <a href="agents.html" class="nav-link">Agents</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a href="login.html" class="btn btn-outline">Sign In</a>
+          <a href="register.html" class="btn btn-primary">Register</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="nav-mobile" id="mobileNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="properties.html" class="nav-link">Properties</a>
+        <a href="agents.html" class="nav-link">Agents</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="login.html" class="nav-link">Sign In</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+    </header>
+
+    <main class="property-details-page" id="propertyContent"></main>
+
+    <!-- Contact Agent Modal -->
+    <div class="modal" id="contactModal">
+      <div class="modal-overlay" onclick="closeModal('contactModal')"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Contact Agent</h2>
+          <button class="modal-close" onclick="closeModal('contactModal')">
+            &times;
+          </button>
+        </div>
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                required
+                placeholder="Enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                required
+                placeholder="Enter your email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone Number</label>
+              <input
+                type="tel"
+                id="contactPhone"
+                name="phone"
+                placeholder="+27 82 000 0000"
+              />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="4"
+                required
+                placeholder="I am interested in this property..."
+              ></textarea>
+            </div>
+            <p
+              id="contactStatus"
+              style="display: none; margin-top: 8px; font-size: 0.9rem"
+            ></p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeModal('contactModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Schedule Viewing Modal -->
+    <div class="modal" id="viewingModal">
+      <div class="modal-overlay" onclick="closeModal('viewingModal')"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Schedule a Viewing</h2>
+          <button class="modal-close" onclick="closeModal('viewingModal')">
+            &times;
+          </button>
+        </div>
+        <form id="viewingForm" onsubmit="handleViewingSubmit(event)">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="viewingName">Your Name</label>
+              <input
+                type="text"
+                id="viewingName"
+                name="name"
+                required
+                placeholder="Enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="viewingEmail">Email Address</label>
+              <input
+                type="email"
+                id="viewingEmail"
+                name="email"
+                required
+                placeholder="Enter your email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="viewingPhone">Phone Number</label>
+              <input
+                type="tel"
+                id="viewingPhone"
+                name="phone"
+                placeholder="+27 82 000 0000"
+              />
+            </div>
+            <div class="form-group">
+              <label for="viewingDate">Preferred Date</label>
+              <input
+                type="date"
+                id="viewingDate"
+                name="viewing_date"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="viewingTime">Preferred Time</label>
+              <select id="viewingTime" name="viewing_time" required>
+                <option value="">Select a time</option>
+                <option value="08:00:00">08:00</option>
+                <option value="09:00:00">09:00</option>
+                <option value="10:00:00">10:00</option>
+                <option value="11:00:00">11:00</option>
+                <option value="12:00:00">12:00</option>
+                <option value="13:00:00">13:00</option>
+                <option value="14:00:00">14:00</option>
+                <option value="15:00:00">15:00</option>
+                <option value="16:00:00">16:00</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="viewingNotes">Additional Notes (optional)</label>
+              <textarea
+                id="viewingNotes"
+                name="notes"
+                rows="3"
+                placeholder="Any special requests or questions..."
+              ></textarea>
+            </div>
+            <p
+              id="viewingStatus"
+              style="display: none; margin-top: 8px; font-size: 0.9rem"
+            ></p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="closeModal('viewingModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="viewingSubmitBtn">
+              Book Viewing
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <svg
+                class="logo-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>PropertyHub</span>
+            </a>
+            <p>
+              Your trusted partner in finding the perfect property. We make real
+              estate simple.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="properties.html">Properties</a>
+            <a href="agents.html">Agents</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-links">
+            <h4>Property Types</h4>
+            <a href="properties.html?type=House">Houses</a>
+            <a href="properties.html?type=Apartment">Apartments</a>
+            <a href="properties.html?type=Condo">Condos</a>
+            <a href="properties.html?type=Commercial">Commercial</a>
+          </div>
+          <div class="footer-links">
+            <h4>Contact Info</h4>
+            <p>14 Rivonia Road, Sandton</p>
+            <p>Johannesburg, Gauteng 2196</p>
+            <p>info@propertyhub.com</p>
+            <p>+27 11 234 5678</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 PropertyHub. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+      let currentProperty = null;
+      let currentAgent = null;
+      let currentImageIndex = 0;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        initMobileMenu();
+        loadPropertyDetails();
+      });
+
+      function initMobileMenu() {
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileNav = document.getElementById("mobileNav");
+        mobileMenuBtn.addEventListener("click", function () {
+          mobileNav.classList.toggle("active");
+        });
+      }
+
+      function getPropertyId() {
+        const params = new URLSearchParams(window.location.search);
+        return parseInt(params.get("id")) || 1;
+      }
+
+      function formatPrice(price) {
+        return "R" + price.toLocaleString();
+      }
+
+      async function loadPropertyDetails() {
+        const propertyId = getPropertyId();
+
+        try {
+          currentProperty = await fetchProperty(propertyId);
+          currentProperty.images =
+            Array.isArray(currentProperty.images) &&
+            currentProperty.images.length > 0
+              ? currentProperty.images
+                  .map((img) =>
+                    typeof img === "string" ? img : img.image_url || "",
+                  )
+                  .filter(Boolean)
+              : ["images/properties/placeholder.jpg"];
+          currentProperty.amenities = Array.isArray(currentProperty.amenities)
+            ? currentProperty.amenities
+                .map((a) => (typeof a === "string" ? a : a.name || ""))
+                .filter(Boolean)
+            : [];
+          currentAgent = currentProperty.agent || null;
+          if (currentAgent && !currentAgent.photoUrl) {
+            currentAgent.photoUrl = "images/agents/default-agent.jpg";
+          }
+        } catch (error) {
+          console.error("Failed to load property details:", error);
+          currentProperty = null;
+        }
+
+        if (!currentProperty) {
+          document.getElementById("propertyContent").innerHTML =
+            '<div class="container" style="padding:4rem 0;text-align:center"><h1>Property Not Found</h1><p>The property you are looking for does not exist.</p><a href="properties.html" class="btn btn-primary">Browse Properties</a></div>';
+          return;
+        }
+
+        document.title = currentProperty.title + " - PropertyHub";
+        const content = document.getElementById("propertyContent");
+
+        let mainImgUrl =
+          "images/properties/" + currentProperty.images[0].split("/").pop();
+
+        const thumbsHTML = currentProperty.images
+          .map((img, i) => {
+            const fn = img.split("/").pop();
+            return (
+              '<img src="images/properties/' +
+              fn +
+              '" alt="Thumb ' +
+              (i + 1) +
+              '" class="gallery-thumb' +
+              (i === 0 ? " active" : "") +
+              '" onclick="setImage(' +
+              i +
+              ')">'
+            );
+          })
+          .join("");
+
+        const amenitiesHTML = currentProperty.amenities
+          .map(
+            (a) =>
+              '<div class="amenity-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>' +
+              a +
+              "</span></div>",
+          )
+          .join("");
+
+        const agentHTML = currentAgent
+          ? '<div class="agent-detail-card"><h3>Listed By</h3><div class="agent-info">' +
+            '<img src="images/agents/' +
+            currentAgent.photoUrl.split("/").pop() +
+            '" alt="' +
+            currentAgent.name +
+            '" class="agent-photo">' +
+            "<div><h4>" +
+            currentAgent.name +
+            "</h4>" +
+            '<div class="agent-rating"><svg viewBox="0 0 24 24" fill="currentColor" class="star"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>' +
+            "<span>" +
+            (currentAgent.rating || "5.0") +
+            " (" +
+            (currentAgent.reviewCount || 0) +
+            " reviews)</span></div></div></div>" +
+            '<div class="agent-contact">' +
+            '<a href="tel:' +
+            currentAgent.phone +
+            '" class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>' +
+            currentAgent.phone +
+            "</span></a>" +
+            '<a href="mailto:' +
+            currentAgent.email +
+            '" class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span>' +
+            currentAgent.email +
+            "</span></a>" +
+            '</div><button class="btn btn-primary btn-block" onclick="openContactModal()">Send Message</button>' +
+            '<button class="btn btn-outline btn-block" style="margin-top:8px" onclick="openViewingModal()">Schedule Viewing</button></div>'
+          : "";
+
+        content.innerHTML =
+          '<div class="container">' +
+          '<a href="properties.html" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>Back to Properties</a>' +
+          '<div class="property-detail-header">' +
+          '<div><span class="badge badge-' +
+          (currentProperty.listingType === "sale" ? "primary" : "accent") +
+          '">For ' +
+          (currentProperty.listingType === "sale" ? "Sale" : "Rent") +
+          "</span>" +
+          "<h1>" +
+          currentProperty.title +
+          "</h1>" +
+          '<p class="property-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
+          (currentProperty.address || "") +
+          " " +
+          currentProperty.city +
+          ", " +
+          currentProperty.state +
+          "</p></div>" +
+          '<div class="property-price-section"><span class="property-detail-price">' +
+          formatPrice(currentProperty.price) +
+          (currentProperty.listingType === "rent" ? "/mo" : "") +
+          "</span>" +
+          '<button class="btn btn-primary" onclick="openContactModal()">Contact Agent</button>' +
+          '<button class="btn btn-outline" onclick="openViewingModal()">Schedule Viewing</button></div></div>' +
+          '<div class="property-gallery"><div class="gallery-main">' +
+          '<img src="' +
+          mainImgUrl +
+          '" alt="' +
+          currentProperty.title +
+          '" id="mainImage">' +
+          '<button class="gallery-nav prev" onclick="changeImage(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>' +
+          '<button class="gallery-nav next" onclick="changeImage(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button></div>' +
+          '<div class="gallery-thumbs">' +
+          thumbsHTML +
+          "</div></div>" +
+          '<div class="property-detail-grid"><div class="property-main-content">' +
+          '<div class="property-stats-card">' +
+          '<div class="stat-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><div><span class="stat-value">' +
+          currentProperty.type +
+          '</span><span class="stat-label">Type</span></div></div>' +
+          '<div class="stat-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg><div><span class="stat-value">' +
+          currentProperty.bedrooms +
+          '</span><span class="stat-label">Bedrooms</span></div></div>' +
+          '<div class="stat-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l3 3 3-3"></path><path d="M12 9v6"></path><rect x="3" y="15" width="18" height="6" rx="2"></rect></svg><div><span class="stat-value">' +
+          currentProperty.bathrooms +
+          '</span><span class="stat-label">Bathrooms</span></div></div>' +
+          '<div class="stat-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg><div><span class="stat-value">' +
+          (currentProperty.area ? currentProperty.area.toLocaleString() : "0") +
+          '</span><span class="stat-label">Sq Ft</span></div></div></div>' +
+          '<div class="content-section"><h2>Description</h2><p>' +
+          (currentProperty.description || "No description available.") +
+          "</p></div>" +
+          '<div class="content-section"><h2>Amenities</h2><div class="amenities-grid">' +
+          amenitiesHTML +
+          "</div></div>" +
+          '<div class="content-section"><h2>Mortgage Calculator</h2><div class="calculator-card">' +
+          '<div class="calculator-form">' +
+          '<div class="form-group"><label>Home Price</label><input type="number" id="homePrice" value="' +
+          currentProperty.price +
+          '" onchange="calculateMortgage()"></div>' +
+          '<div class="form-group"><label>Down Payment (%)</label><input type="number" id="downPayment" value="20" min="0" max="100" onchange="calculateMortgage()"></div>' +
+          '<div class="form-group"><label>Interest Rate (%)</label><input type="number" id="interestRate" value="6.5" step="0.1" onchange="calculateMortgage()"></div>' +
+          '<div class="form-group"><label>Loan Term (years)</label><select id="loanTerm" onchange="calculateMortgage()"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div></div>' +
+          '<div class="calculator-result"><span class="result-label">Estimated Monthly Payment</span><span class="result-value" id="monthlyPayment">$0</span>' +
+          '<div class="result-details"><div><span>Principal &amp; Interest</span><span id="principalInterest">$0</span></div><div><span>Down Payment</span><span id="downPaymentAmount">$0</span></div><div><span>Loan Amount</span><span id="loanAmount">$0</span></div></div></div></div></div></div>' +
+          '<div class="property-sidebar">' +
+          agentHTML +
+          '<div class="property-info-card"><h3>Property Details</h3><ul class="property-details-list">' +
+          "<li><span>Property ID</span><span>PH-" +
+          currentProperty.id.toString().padStart(4, "0") +
+          "</span></li>" +
+          "<li><span>Property Type</span><span>" +
+          currentProperty.type +
+          "</span></li>" +
+          '<li><span>Status</span><span class="badge badge-' +
+          (currentProperty.status === "available" ? "success" : "warning") +
+          '">' +
+          currentProperty.status +
+          "</span></li>" +
+          "<li><span>Year Built</span><span>" +
+          (currentProperty.yearBuilt || 2022) +
+          "</span></li>" +
+          "<li><span>Lot Size</span><span>" +
+          (currentProperty.lotSize ||
+            Math.round(currentProperty.area * 1.3).toLocaleString()) +
+          " sqft</span></li>" +
+          "<li><span>Garage</span><span>" +
+          (currentProperty.amenities.includes("Garage") ? "Yes" : "No") +
+          "</span></li>" +
+          "<li><span>Listed</span><span>" +
+          (currentProperty.createdAt
+            ? new Date(currentProperty.createdAt).toLocaleDateString()
+            : new Date().toLocaleDateString()) +
+          "</span></li>" +
+          "</ul></div></div></div></div>";
+
+        calculateMortgage();
+      }
+
+      function setImage(index) {
+        currentImageIndex = index;
+        const mainImage = document.getElementById("mainImage");
+        const filename = currentProperty.images[index].split("/").pop();
+        mainImage.src = "images/properties/" + filename;
+        document.querySelectorAll(".gallery-thumb").forEach((thumb, i) => {
+          thumb.classList.toggle("active", i === index);
+        });
+      }
+
+      function changeImage(direction) {
+        let newIndex = currentImageIndex + direction;
+        if (newIndex < 0) newIndex = currentProperty.images.length - 1;
+        if (newIndex >= currentProperty.images.length) newIndex = 0;
+        setImage(newIndex);
+      }
+
+      function calculateMortgage() {
+        const homePrice =
+          parseFloat(document.getElementById("homePrice").value) || 0;
+        const downPaymentPercent =
+          parseFloat(document.getElementById("downPayment").value) || 0;
+        const interestRate =
+          parseFloat(document.getElementById("interestRate").value) || 0;
+        const loanTermYears =
+          parseInt(document.getElementById("loanTerm").value) || 30;
+        const downPaymentAmount = homePrice * (downPaymentPercent / 100);
+        const loanAmount = homePrice - downPaymentAmount;
+        const monthlyRate = interestRate / 100 / 12;
+        const numberOfPayments = loanTermYears * 12;
+        let monthlyPayment = 0;
+        if (monthlyRate > 0) {
+          monthlyPayment =
+            (loanAmount *
+              (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments))) /
+            (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+        } else {
+          monthlyPayment = loanAmount / numberOfPayments;
+        }
+        document.getElementById("monthlyPayment").textContent =
+          "R" + Math.round(monthlyPayment).toLocaleString();
+        document.getElementById("principalInterest").textContent =
+          "R" + Math.round(monthlyPayment).toLocaleString();
+        document.getElementById("downPaymentAmount").textContent =
+          "R" + Math.round(downPaymentAmount).toLocaleString();
+        document.getElementById("loanAmount").textContent =
+          "R" + Math.round(loanAmount).toLocaleString();
+      }
+
+      function openContactModal() {
+        document.getElementById("contactModal").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function openViewingModal() {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("viewingDate").min = today;
+        document.getElementById("viewingModal").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      async function handleContactSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById("contactSubmitBtn");
+        const status = document.getElementById("contactStatus");
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+
+        const payload = {
+          name: document.getElementById("contactName").value,
+          email: document.getElementById("contactEmail").value,
+          phone: document.getElementById("contactPhone").value,
+          message: document.getElementById("contactMessage").value,
+          propertyId: currentProperty ? currentProperty.id : null,
+          agentId: currentAgent ? currentAgent.id : null,
+        };
+
+        try {
+          const res = await fetch("api/inquiries.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (data.success) {
+            status.style.color = "green";
+            status.textContent =
+              "✓ Message sent! " +
+              (currentAgent ? currentAgent.name : "Our team") +
+              " will be in touch shortly.";
+            status.style.display = "block";
+            e.target.reset();
+            setTimeout(() => closeModal("contactModal"), 2500);
+          } else {
+            throw new Error(data.error || "Failed to send");
+          }
+        } catch (err) {
+          status.style.color = "red";
+          status.textContent = "✗ Could not send message. Please try again.";
+          status.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Send Message";
+        }
+      }
+
+      async function handleViewingSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById("viewingSubmitBtn");
+        const status = document.getElementById("viewingStatus");
+        btn.disabled = true;
+        btn.textContent = "Booking...";
+
+        const payload = {
+          name: document.getElementById("viewingName").value,
+          email: document.getElementById("viewingEmail").value,
+          phone: document.getElementById("viewingPhone").value,
+          viewing_date: document.getElementById("viewingDate").value,
+          viewing_time: document.getElementById("viewingTime").value,
+          notes: document.getElementById("viewingNotes").value,
+          property_id: currentProperty ? currentProperty.id : null,
+        };
+
+        try {
+          const res = await fetch("api/viewings.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (data.success) {
+            status.style.color = "green";
+            status.textContent =
+              "✓ Viewing booked for " +
+              payload.viewing_date +
+              " at " +
+              payload.viewing_time.slice(0, 5) +
+              "! The agent will confirm shortly.";
+            status.style.display = "block";
+            e.target.reset();
+            setTimeout(() => closeModal("viewingModal"), 3000);
+          } else {
+            throw new Error(data.error || "Failed to book");
+          }
+        } catch (err) {
+          status.style.color = "red";
+          status.textContent = "✗ Could not book viewing: " + err.message;
+          status.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Book Viewing";
+        }
+      }
+
+      async function toggleFavourite(propertyId) {
+        const btn =
+          document.querySelector(".save-btn") ||
+          document.querySelector("[onclick*='saveProperty']");
+        const userId = null;
+
+        if (userId) {
+          try {
+            const res = await fetch("api/favourites.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                user_id: userId,
+                property_id: propertyId,
+              }),
+            });
+            const data = await res.json();
+            updateFavBtn(data.action === "added", btn);
+          } catch (e) {
+            localToggleFav(propertyId, btn);
+          }
+        } else {
+          localToggleFav(propertyId, btn);
+        }
+      }
+
+      function localToggleFav(propertyId, btn) {
+        let favs = JSON.parse(localStorage.getItem("ph_favourites") || "[]");
+        const idx = favs.indexOf(propertyId);
+        let added;
+        if (idx > -1) {
+          favs.splice(idx, 1);
+          added = false;
+        } else {
+          favs.push(propertyId);
+          added = true;
+        }
+        localStorage.setItem("ph_favourites", JSON.stringify(favs));
+        updateFavBtn(added, btn);
+      }
+
+      function updateFavBtn(isSaved, btn) {
+        if (!btn) return;
+        btn.style.color = isSaved ? "#e74c3c" : "";
+        btn.title = isSaved ? "Remove from favourites" : "Save to favourites";
+      }
+
+      function isFavourited(propertyId) {
+        const favs = JSON.parse(localStorage.getItem("ph_favourites") || "[]");
+        return favs.includes(propertyId);
+      }
+
+      function saveProperty() {
+        if (currentProperty) toggleFavourite(currentProperty.id);
+      }
+
+      function shareProperty() {
+        if (navigator.share) {
+          navigator.share({
+            title: currentProperty.title,
+            text: "Check out: " + currentProperty.title,
+            url: window.location.href,
+          });
+        } else {
+          navigator.clipboard.writeText(window.location.href);
+          alert("Link copied to clipboard!");
+        }
+      }
+
+      function toggleFavorite(id) {
+        toggleFavourite(id);
+      }
+    </script>
+  </body>
+</html>

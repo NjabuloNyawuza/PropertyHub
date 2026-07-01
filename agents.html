@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Agents - PropertyHub</title>
+    <meta
+      name="description"
+      content="Meet our expert real estate agents at PropertyHub."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <span>PropertyHub</span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="agents.html" class="active">Agents</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost hide-mobile">Sign In</a>
+          <a href="register.html" class="btn btn-primary hide-mobile"
+            >Get Started</a
+          >
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <span>PropertyHub</span>
+          </a>
+          <button onclick="closeMobileMenu()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-menu-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="agents.html" class="active">Agents</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="register.html">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <!-- Page Header -->
+      <section class="page-header">
+        <div class="container">
+          <div class="page-header-content">
+            <h1 class="page-title">Meet Our Expert Agents</h1>
+            <p class="page-description">
+              Our team of experienced real estate professionals is here to help
+              you find your perfect property or sell your home for the best
+              price.
+            </p>
+
+            <!-- Search -->
+            <div style="max-width: 400px; margin: 2rem auto 0">
+              <div class="form-input-icon">
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="text"
+                  id="agent-search"
+                  class="form-input"
+                  placeholder="Search agents by name or location..."
+                  oninput="filterAgents()"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <section class="filter-bar">
+        <div class="container">
+          <div class="filter-chips">
+            <span class="text-sm text-muted" style="margin-right: 0.5rem"
+              >Specialty:</span
+            >
+            <button
+              class="filter-chip active"
+              data-specialty=""
+              onclick="setSpecialtyFilter('')"
+            >
+              All
+            </button>
+            <button
+              class="filter-chip"
+              data-specialty="Luxury Homes"
+              onclick="setSpecialtyFilter('Luxury Homes')"
+            >
+              Luxury Homes
+            </button>
+            <button
+              class="filter-chip"
+              data-specialty="Residential"
+              onclick="setSpecialtyFilter('Residential')"
+            >
+              Residential
+            </button>
+            <button
+              class="filter-chip"
+              data-specialty="Condos"
+              onclick="setSpecialtyFilter('Condos')"
+            >
+              Condos
+            </button>
+            <button
+              class="filter-chip"
+              data-specialty="Investment Properties"
+              onclick="setSpecialtyFilter('Investment Properties')"
+            >
+              Investment
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agents Grid -->
+      <section class="section">
+        <div class="container">
+          <div
+            class="flex items-center justify-between"
+            style="margin-bottom: 2rem"
+          >
+            <p class="text-muted">
+              Showing
+              <span id="agents-count" class="font-semibold text-foreground"
+                >0</span
+              >
+              agents
+            </p>
+          </div>
+
+          <div id="agents-grid" class="agents-grid">
+            <!-- Agents will be loaded dynamically -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="properties-empty" style="display: none">
+            <div class="properties-empty-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 class="properties-empty-title">No agents found</h3>
+            <p class="properties-empty-description">
+              Try adjusting your search or filter criteria
+            </p>
+            <button
+              onclick="clearFilters()"
+              class="btn btn-outline"
+              style="margin-top: 1rem"
+            >
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Join Team CTA -->
+      <section class="cta">
+        <div class="container">
+          <div class="cta-content">
+            <h2 class="cta-title">Join Our Team of Professionals</h2>
+            <p class="cta-description">
+              Are you a licensed real estate agent looking for new
+              opportunities? Join PropertyHub and grow your career with our
+              industry-leading platform.
+            </p>
+            <a href="contact.html" class="btn btn-secondary btn-lg"
+              >Apply Now</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  ></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <span>PropertyHub</span>
+            </a>
+            <p class="footer-description">
+              Your trusted partner in finding the perfect property.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html">Properties</a></li>
+              <li><a href="agents.html">Our Agents</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Property Types</h4>
+            <ul class="footer-links">
+              <li><a href="properties.html?type=house">Houses</a></li>
+              <li><a href="properties.html?type=apartment">Apartments</a></li>
+              <li><a href="properties.html?type=condo">Condos</a></li>
+              <li><a href="properties.html?type=commercial">Commercial</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Contact Info</h4>
+            <ul class="footer-links">
+              <li>14 Rivonia Road, Sandton</li>
+              <li>Johannesburg, Gauteng 2196</li>
+              <li>+27 11 234 5678</li>
+              <li>info@propertyhub.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 PropertyHub. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+      let currentSearch = "";
+      let currentSpecialty = "";
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        // Fetch agents FROM THE DATABASE
+        try {
+          const raw = await fetchAgents();
+          const agentList = raw.map(adaptAgent);
+          // Store in a local variable so filtering still works
+          window._agentList = agentList;
+          renderAgents(agentList);
+        } catch {
+          // Fallback to static data
+          window._agentList = agents;
+          renderAgents(agents);
+        }
+      });
+
+      function filterAgents() {
+        currentSearch = document
+          .getElementById("agent-search")
+          .value.toLowerCase();
+        applyFilters();
+      }
+
+      function setSpecialtyFilter(specialty) {
+        currentSpecialty = specialty;
+        document.querySelectorAll("[data-specialty]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.specialty === specialty);
+        });
+        applyFilters();
+      }
+
+      function applyFilters() {
+        let filtered = agents.filter((agent) => {
+          const matchesSearch =
+            agent.name.toLowerCase().includes(currentSearch) ||
+            agent.location.toLowerCase().includes(currentSearch);
+          const matchesSpecialty =
+            !currentSpecialty ||
+            agent.specialties.some((s) => s.includes(currentSpecialty));
+          return matchesSearch && matchesSpecialty;
+        });
+
+        renderAgents(filtered);
+      }
+
+      function renderAgents(agentList) {
+        const grid = document.getElementById("agents-grid");
+        const empty = document.getElementById("empty-state");
+        const countEl = document.getElementById("agents-count");
+
+        countEl.textContent = agentList.length;
+
+        if (agentList.length === 0) {
+          grid.style.display = "none";
+          empty.style.display = "block";
+        } else {
+          grid.style.display = "grid";
+          empty.style.display = "none";
+          grid.innerHTML = agentList.map((a) => createAgentCard(a)).join("");
+        }
+      }
+
+      function clearFilters() {
+        currentSearch = "";
+        currentSpecialty = "";
+        document.getElementById("agent-search").value = "";
+        setSpecialtyFilter("");
+      }
+    </script>
+  </body>
+</html>
