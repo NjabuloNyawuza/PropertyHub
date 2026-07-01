@@ -2,6 +2,8 @@
 
 A full-stack real estate platform with property listings, agent profiles, and an admin dashboard.
 
+ **Live demo:** https://propertyhub.nfy.fyi/?i=1
+
 ## Features
 - Property listings with search and detail pages
 - Agent profiles and agent detail pages
